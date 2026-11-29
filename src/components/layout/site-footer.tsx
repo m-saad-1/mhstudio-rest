@@ -2,17 +2,10 @@ import Image from "next/image";
 import { IntentLink as Link } from "@/components/ui/intent-link";
 
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
-import { navigationItems, siteConfig } from "@/data/site-content";
+import { mainServices, navigationItems, siteConfig } from "@/data/site-content";
 
 export function SiteFooter() {
-  const serviceLinks = [
-    { label: "Restaurant Management System (RMS)", href: "/services/restaurant-management-systems" },
-    { label: "Point of Sale (POS)", href: "/services/point-of-sale-systems" },
-    { label: "Kitchen Display System (KDS)", href: "/services/kitchen-display-systems" },
-    { label: "Online Ordering", href: "/services/online-ordering-systems" },
-    { label: "Delivery Management", href: "/services/delivery-and-fleet-management" },
-    { label: "QR Menu & Self-Ordering", href: "/services/qr-menu-self-ordering" },
-  ];
+  const serviceLinks = mainServices.map(({ title, href }) => ({ label: title, href }));
 
   return (
     <footer className="site-footer section-divider relative mt-10 overflow-hidden bg-surface">
@@ -27,6 +20,7 @@ export function SiteFooter() {
             <p className="max-w-sm text-sm leading-[1.7] text-foreground-body sm:text-base">
               End-to-end digital ordering, POS, delivery, and management solutions for modern restaurant brands.
             </p>
+            <Link href={siteConfig.whatsappHref} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent-text transition-colors hover:text-foreground">Let&apos;s talk on WhatsApp →</Link>
           </div>
 
           <div className="space-y-3">
@@ -47,7 +41,7 @@ export function SiteFooter() {
 
           <div className="space-y-3">
             <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-foreground-muted">Services</h3>
-            <div className="grid gap-2">
+            <div className="grid gap-0">
               {serviceLinks.map((service) => (
                 <Link
                   key={service.href}
@@ -62,7 +56,7 @@ export function SiteFooter() {
 
           <div className="space-y-3">
             <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-foreground-muted">Legal</h3>
-            <div className="grid gap-2">
+            <div className="grid gap-0">
               <Link href="/privacy" className="text-sm text-foreground-body transition-colors duration-200 hover:text-foreground">
                 Privacy Policy
               </Link>

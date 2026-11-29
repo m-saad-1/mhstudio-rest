@@ -554,74 +554,31 @@ export default function DeliveryAndFleetManagementPage() {
         </div>
       </section>
 
-      {/* CONNECTED ECOSYSTEM */}
+      {/* Dispatch handoff */}
       <section className="section-space section-divider bg-surface-secondary">
-        <div className="content-shell text-center max-w-5xl mx-auto">
-          <SectionHeading
-            eyebrow="The Complete Delivery Workflow"
-            title="From Kitchen to Customer, Every Step Is Connected."
-            description="Delivery orders start at the POS or Online Ordering website, flow into the Kitchen Display System, and seamlessly move into Dispatch. Every status creates a clearer operational record for the restaurant."
-            align="center"
-          />
-
-          <Reveal delayMs={100} className="mt-16 sm:mt-24 w-full mx-auto overflow-x-auto pb-8">
-             <div className="workflow-steps text-sm font-semibold">
-                <div className="flex flex-col items-center gap-2">
-                   <div className="bg-surface border border-border w-28 h-14 flex items-center justify-center text-center rounded-tag text-foreground-muted shadow-sm">ORDER<br/>RECEIVED</div>
-                </div>
-                <ArrowRight className="w-5 h-5 text-foreground-muted shrink-0" />
-                <div className="flex flex-col items-center gap-2">
-                   <div className="bg-surface border border-border w-28 h-14 flex items-center justify-center text-center rounded-tag text-foreground-muted shadow-sm">KITCHEN<br/>PREPARING</div>
-                </div>
-                <ArrowRight className="w-5 h-5 text-accent-text shrink-0" />
-                <div className="flex flex-col items-center gap-2 relative">
-                   <div className="bg-accent-soft border border-accent-border/40 w-32 h-16 flex items-center justify-center text-center rounded-control text-accent-text shadow-card z-10 text-sm">READY FOR<br/>DISPATCH</div>
-                </div>
-                <ArrowRight className="w-5 h-5 text-accent-text shrink-0" />
-                <div className="flex flex-col items-center gap-2">
-                   <div className="bg-surface border border-border w-28 h-14 flex items-center justify-center text-center rounded-tag text-foreground-muted shadow-sm">RIDER<br/>ASSIGNED</div>
-                </div>
-                <ArrowRight className="w-5 h-5 text-foreground-muted shrink-0" />
-                <div className="flex flex-col items-center gap-2">
-                   <div className="bg-surface border border-border w-28 h-14 flex items-center justify-center text-center rounded-tag text-foreground-muted shadow-sm">OUT FOR<br/>DELIVERY</div>
-                </div>
-                <ArrowRight className="w-5 h-5 text-success shrink-0" />
-                <div className="flex flex-col items-center gap-2">
-                   <div className="bg-success-soft border border-success/40 w-28 h-14 flex items-center justify-center text-center rounded-tag text-success shadow-card">DELIVERED</div>
-                </div>
-             </div>
-             <p className="text-sm text-foreground-body mt-12 max-w-2xl mx-auto">Delivery & Fleet Management is not just &quot;an app for riders.&quot; It is the restaurant&apos;s complete delivery fulfillment layer connected to your POS, KDS, Online Ordering, and RMS.</p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* RESTAURANT TYPES */}
-      <section className="section-space">
         <div className="content-shell">
           <SectionHeading
-            eyebrow="Built for Every Operation"
-            title="Delivery Management for Different Restaurant Types"
-            description="Whether you run a single high-volume location or multiple branches, the system adapts to your delivery needs."
+            eyebrow="Dispatch handoff"
+            title="Start delivery when the order is ready."
+            description="The RMS and kitchen workflow prepare the order. Delivery management takes over at dispatch, where the team assigns a rider and follows the final journey to the customer."
             align="center"
           />
-
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-             {[
-               { title: "Fast Food", desc: "Handle high-volume delivery dispatch efficiently.", icon: "🍔" },
-               { title: "Multi-Branch", desc: "Manage delivery operations separately by branch while maintaining central visibility.", icon: "🏢" },
-               { title: "Full-Service", desc: "Manage dedicated delivery fleets alongside dine-in operations.", icon: "🍽️" },
-               { title: "Cafés & Bakeries", desc: "Manage smaller delivery fleets and coordinate scheduled or same-day deliveries.", icon: "☕" }
-             ].map((type, i) => (
-                <Reveal key={type.title} delayMs={i * 100} className="surface-card p-6 md:p-8 border border-border/50 hover:border-accent-border/40 transition-colors flex flex-col items-center text-center">
-                   <div className="text-4xl mb-4 bg-surface-secondary w-16 h-16 flex items-center justify-center rounded-full border border-border">{type.icon}</div>
-                   <h4 className="text-lg font-bold text-foreground mb-3">{type.title}</h4>
-                   <p className="text-sm text-foreground-muted leading-relaxed">{type.desc}</p>
-                </Reveal>
-             ))}
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: "Ready for dispatch", desc: "See the prepared order and its delivery details." },
+              { title: "Rider assigned", desc: "Give the order to an available rider or partner." },
+              { title: "Out for delivery", desc: "Track the journey and keep the status current." },
+              { title: "Delivered", desc: "Record completion and close the fulfillment loop." }
+            ].map((step) => <div key={step.title} className="surface-card p-6">
+              <h3 className="font-semibold text-foreground">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-foreground-body">{step.desc}</p>
+            </div>)}
+          </div>
+          <div className="mt-8 text-center">
+            <Link href="/services/restaurant-management-systems" className="inline-flex min-h-11 items-center font-semibold text-accent-text hover:text-foreground">Explore the RMS workflow</Link>
           </div>
         </div>
       </section>
-
       {/* FAQ */}
       <section className="section-space section-divider bg-surface-secondary">
         <div className="content-shell max-w-4xl mx-auto">

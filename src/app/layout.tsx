@@ -3,6 +3,7 @@ import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { AnalyticsWrapper } from "@/components/layout/analytics-wrapper";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { siteConfig } from "@/data/site-content";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -71,7 +72,7 @@ export default function RootLayout({
           </main>
           <SiteFooter />
           <a
-            href="https://wa.me/923275946947"
+            href={siteConfig.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with us on WhatsApp"

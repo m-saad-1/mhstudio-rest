@@ -30,6 +30,7 @@ export function DemoForm() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
+  const [fieldError, setFieldError] = useState("");
   const successRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { if (submitted) successRef.current?.focus(); }, [submitted]);
@@ -62,14 +63,17 @@ export function DemoForm() {
         </div>
       ) : (
         <form
-          className="grid gap-4"
+          className="grid gap-5"
           onFocusCapture={() => { void loadEmailClient().catch(() => {}); }}
+          onInvalidCapture={(event) => setFieldError((current) => current || (event.target as HTMLInputElement).name.replace(/([A-Z])/g, " $1") || "the highlighted field")}
+          onInputCapture={(event) => { if ((event.target as HTMLInputElement).validity?.valid) setFieldError(""); }}
           aria-busy={isSubmitting}
           aria-describedby={formError ? "demo-form-error" : undefined}
           onSubmit={async (event) => {
             event.preventDefault();
           if (isSubmitting) return;
           setFormError("");
+          setFieldError("");
             setIsSubmitting(true);
 
             try {
@@ -115,6 +119,7 @@ ${formState.message}
           }}
         >
           {formError && <div id="demo-form-error" role="alert" className="form-status form-status-error">{formError}</div>}
+          {fieldError && <div role="alert" className="form-status form-status-error">Please check {fieldError.toLowerCase()} before sending.</div>}
         <div className="grid gap-4 sm:grid-cols-2">
             <label className="grid gap-2 text-sm font-medium text-foreground">
               Name
@@ -122,6 +127,7 @@ ${formState.message}
                 required
                 minLength={2}
                 name="name"
+                autoComplete="name"
                 value={formState.name}
                 onChange={(event) =>
                   setFormState((current) => ({ ...current, name: event.target.value }))
@@ -137,6 +143,7 @@ ${formState.message}
                 required
                 type="email"
                 name="email"
+                autoComplete="email"
                 value={formState.email}
                 onChange={(event) =>
                   setFormState((current) => ({ ...current, email: event.target.value }))
@@ -155,6 +162,7 @@ ${formState.message}
                 required
                 minLength={2}
                 name="business"
+                autoComplete="organization"
                 value={formState.business}
                 onChange={(event) =>
                   setFormState((current) => ({ ...current, business: event.target.value }))
@@ -169,6 +177,7 @@ ${formState.message}
               <input
                 type="url"
                 name="website"
+                autoComplete="url"
                 value={formState.website}
                 onChange={(event) =>
                   setFormState((current) => ({ ...current, website: event.target.value }))

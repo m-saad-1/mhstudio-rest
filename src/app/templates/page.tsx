@@ -18,7 +18,7 @@ export default function TemplatesPage() {
         title="Premium Restaurant Templates."
         description="Explore our pre-built templates designed for modern restaurant brands."
         primaryCta={{ label: "Start Your Project", href: "/contact" }}
-        secondaryCta={{ label: "See Pricing", href: "/pricing" }}
+        secondaryCta={{ label: "See Our Process", href: "/process" }}
       />
       <Reveal as="section" className="section-space">
         <div className="content-shell space-y-16">

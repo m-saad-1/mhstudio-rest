@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { portfolioItems } from "@/data/site-content";
+import { mainServices, portfolioItems } from "@/data/site-content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -9,9 +9,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/templates",
     "/services",
+    ...mainServices.map((service) => service.href),
+    "/services/supporting-services",
     "/process",
     "/about",
-    "/pricing",
+    "/resources",
+    "/resources/blogs",
+    "/resources/launch-guides",
+    "/resources/case-studies",
+    "/resources/faqs",
     "/contact",
     "/privacy",
     "/terms",

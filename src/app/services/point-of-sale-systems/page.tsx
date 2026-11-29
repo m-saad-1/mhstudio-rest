@@ -305,7 +305,7 @@ export default function PointOfSaleSystemsPage() {
           <SectionHeading
             eyebrow="Core Capabilities"
             title="Everything Your Front-of-House Team Needs."
-            description="MhStudio POS handles the complete ordering workflow, giving your staff the tools to serve customers efficiently."
+            description="The POS focuses on fast order entry, checkout, payments, and staff controls. The RMS handles the wider table and kitchen workflow."
             align="center"
           />
 
@@ -313,16 +313,12 @@ export default function PointOfSaleSystemsPage() {
              {[
                { title: "Order Taking", desc: "Fast order creation across dine-in, takeaway, and delivery." },
                { title: "Menu", desc: "Products, categories, sizes, modifiers, and availability." },
-               { title: "Tables", desc: "Floor plans, table status, open orders, and table assignment." },
-               { title: "Kitchen", desc: "Send orders and updates directly into KDS workflows." },
                { title: "Billing", desc: "Bills, discounts, taxes, charges, and checkout." },
                { title: "Payments", desc: "Cash, card, digital, and configured payment methods." },
-               { title: "Customers", desc: "Profiles, contact details, and order history." },
                { title: "Discounts", desc: "Promotions, coupons, and controlled staff discounts." },
                { title: "Order Management", desc: "Hold, edit, cancel, reopen, and complete orders." },
-               { title: "Staff", desc: "Roles, permissions, and controlled actions." },
-               { title: "Branches", desc: "Branch-specific operations with centralized visibility." },
-               { title: "Reports", desc: "Sales and operational reporting through the wider system." }
+               { title: "Receipts", desc: "Clear checks and receipts for guests and staff." },
+               { title: "RMS Handoff", desc: "Pass order and payment status into the management workflow." }
              ].map((cap, i) => (
                 <Reveal key={cap.title} delayMs={(i % 4) * 50} className="surface-card p-5 border border-border/50">
                    <h4 className="font-semibold text-foreground mb-2">{cap.title}</h4>
@@ -338,25 +334,12 @@ export default function PointOfSaleSystemsPage() {
         <div className="content-shell text-center max-w-4xl mx-auto">
           <SectionHeading
             eyebrow="Why MhStudio"
-            title="We Design POS Around the Restaurant — Not the Other Way Around."
-            description="Restaurant staff shouldn't need to understand complicated software to take a simple order. MhStudio POS is designed around real restaurant workflows, from table service and counter ordering to kitchen coordination and checkout."
+            title="A simpler checkout for busy service."
+            description="Staff can take an order and settle the bill with fewer steps. Table management and kitchen preparation stay in the connected RMS."
             align="center"
           />
 
-          <Reveal delayMs={200} className="mt-12 flex flex-col md:flex-row gap-6 justify-center">
-             <div className="flex-1 surface-card p-6">
-                <h4 className="font-bold text-accent-text mb-2">Restaurant-Specific</h4>
-                <p className="text-sm text-foreground-body">Built around restaurant order types, tables, menus, modifiers, KDS, and payments.</p>
-             </div>
-             <div className="flex-1 surface-card p-6">
-                <h4 className="font-bold text-accent-text mb-2">Fast</h4>
-                <p className="text-sm text-foreground-body">Designed to minimize unnecessary steps during busy service.</p>
-             </div>
-             <div className="flex-1 surface-card p-6">
-                <h4 className="font-bold text-accent-text mb-2">Connected</h4>
-                <p className="text-sm text-foreground-body">Works as part of the wider restaurant management ecosystem.</p>
-             </div>
-          </Reveal>
+          <Link href="/services/restaurant-management-systems" className="button-secondary mt-10">Explore restaurant management</Link>
 
           <Reveal delayMs={300} className="mt-16 text-center">
              <Link href="/contact" className="button-primary">

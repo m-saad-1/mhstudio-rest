@@ -312,52 +312,6 @@ export default function SupportingServicesPage() {
         </div>
       </section>
 
-      {/* 26. CUSTOMER JOURNEY */}
-      <section className="section-space section-divider bg-surface-secondary">
-        <div className="content-shell text-center">
-          <SectionHeading
-            eyebrow="The Full Journey"
-            title="See How Everything Works Together."
-            description="One customer journey can generate operational data, customer data, and future revenue opportunities—all from the same connected ecosystem."
-            align="center"
-          />
-
-          <Reveal delayMs={100} className="mt-16 w-full overflow-x-auto pb-4">
-             <div className="workflow-steps text-sm font-semibold text-foreground-body">
-                <div className="flex flex-col items-center gap-2">
-                   <span className="text-foreground-body">Discover</span>
-                   <span className="text-sm text-foreground-muted font-normal">Google / Social</span>
-                </div>
-                <ArrowRight className="w-4 h-4 text-foreground-muted" />
-                <div className="flex flex-col items-center gap-2">
-                   <span className="text-foreground-body">Browse</span>
-                   <span className="text-sm text-foreground-muted font-normal">Website / App</span>
-                </div>
-                <ArrowRight className="w-4 h-4 text-foreground-muted" />
-                <div className="flex flex-col items-center gap-2">
-                   <span className="text-accent-text">Order</span>
-                   <span className="text-sm text-foreground-muted font-normal">Online / QR / POS</span>
-                </div>
-                <ArrowRight className="w-4 h-4 text-accent-text" />
-                <div className="flex flex-col items-center gap-2">
-                   <span className="text-foreground-body">Prepare</span>
-                   <span className="text-sm text-foreground-muted font-normal">KDS</span>
-                </div>
-                <ArrowRight className="w-4 h-4 text-foreground-muted" />
-                <div className="flex flex-col items-center gap-2">
-                   <span className="text-success">Loyalty</span>
-                   <span className="text-sm text-foreground-muted font-normal">CRM Updated</span>
-                </div>
-                <ArrowRight className="w-4 h-4 text-success" />
-                <div className="flex flex-col items-center gap-2">
-                   <span className="text-foreground-body">Re-engage</span>
-                   <span className="text-sm text-foreground-muted font-normal">Marketing</span>
-                </div>
-             </div>
-          </Reveal>
-        </div>
-      </section>
-
       {/* FINAL CTA */}
       <section className="section-space">
         <div className="content-shell text-center max-w-4xl mx-auto">

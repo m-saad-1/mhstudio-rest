@@ -8,7 +8,7 @@ import { mainServices, supportingServicesCategories } from "@/data/site-content"
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Explore MhStudio services across website design, development, landing pages, SEO, maintenance, performance, and hosting support.",
+  description: "Explore MhStudio restaurant websites, management systems, POS, direct ordering, QR menus, delivery, and supporting services.",
 };
 
 export default function ServicesPage() {
@@ -16,8 +16,8 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Services built to drive growth and elevate your brand."
-        description="From complete restaurant management platforms and high-performance digital ordering systems to AI-powered customer assistants and growth automation, we build technology that helps restaurants operate smarter, serve customers better, and grow faster."
+        title="The right tools for each part of your restaurant."
+        description="Choose a customer-facing experience, an operational system, or both. Each service has a clear role and can connect with the rest of your workflow."
         primaryCta={{ label: "Start a Project", href: "/contact" }}
         secondaryCta={{ label: "How We Work", href: "/process" }}
       />
@@ -27,7 +27,7 @@ export default function ServicesPage() {
         <div className="content-shell">
           <div className="mb-12 text-center">
             <h2 className="type-section text-foreground">Core Products</h2>
-            <p className="mt-4 text-lg text-foreground-body">Dedicated platforms to power every aspect of your restaurant.</p>
+            <p className="mt-4 text-lg text-foreground-body">Explore the product that matches the job you need to improve.</p>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
@@ -49,17 +49,7 @@ export default function ServicesPage() {
                       </div>
                     ))}
                   </div>
-                  <Link href={`/services/${
-                    service.title === "Restaurant Websites & Mobile Applications" ? "restaurant-websites-and-apps" :
-                    service.title === "Restaurant Management Systems (RMS)" ? "restaurant-management-systems" :
-                    service.title === "Point of Sale (POS) Systems" ? "point-of-sale-systems" :
-                    service.title === "Kitchen Display Systems (KDS)" ? "kitchen-display-systems" :
-                    service.title === "Online Ordering Systems" ? "online-ordering-systems" :
-                    service.title === "Delivery & Fleet Management" ? "delivery-and-fleet-management" :
-                    service.title === "Dine-In & Table Management" ? "dine-in-table-management" :
-                    service.title === "QR Menu & Self-Ordering" ? "qr-menu-self-ordering" :
-                    service.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
-                  }`} className="mt-auto pt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-text transition-colors hover:text-accent-text">
+                  <Link href={service.href} className="mt-auto pt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-text transition-colors hover:text-foreground">
                     Full details
                   </Link>
                 </Reveal>

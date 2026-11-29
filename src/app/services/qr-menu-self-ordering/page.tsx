@@ -298,69 +298,32 @@ export default function QRMenuPage() {
         </div>
       </section>
 
-      {/* 9, 10, 11, 12, 13. CONNECTED WORKFLOW (KDS & POS) */}
+      {/* Table order handoff */}
       <section className="section-space section-divider bg-surface-secondary">
-        <div className="content-shell">
+        <div className="content-shell grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <SectionHeading
-            eyebrow="One Connected Workflow"
-            title="From the Guest's Phone Straight to the Kitchen and POS."
-            description="QR orders do not live in a separate system. They enter the exact same operational flow as orders created by a waiter."
-            align="center"
+            eyebrow="Table order handoff"
+            title="A QR order stays attached to its table."
+            description="Guests browse and place orders on their phones. Their table number and order details then move into the RMS, where staff can manage the open check and the kitchen can prepare the ticket."
           />
-
-          <Reveal delayMs={100} className="mt-16 max-w-5xl mx-auto">
-             <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
-                {/* Flow Step 1 */}
-                <div className="bg-surface border border-border-strong p-6 rounded-card flex flex-col items-center text-center relative z-10">
-                   <div className="w-12 h-12 bg-accent-soft rounded-full flex items-center justify-center mb-4 border border-accent-border/40">📱</div>
-                   <div className="text-sm font-bold text-accent-text mb-1">CUSTOMER</div>
-                   <div className="text-sm font-bold text-foreground">Table QR Order</div>
-                </div>
-
-                <div className="flex justify-center md:-mx-4 z-0"><ArrowRight className="w-5 h-5 text-foreground-muted rotate-90 md:rotate-0" /></div>
-
-                {/* Flow Step 2 */}
-                <div className="bg-surface border border-border-strong p-6 rounded-card flex flex-col items-center text-center relative z-10 shadow-card ring-1 ring-amber-500/20">
-                   <div className="absolute top-0 right-4 bg-accent text-foreground px-2 py-1 text-sm font-bold rounded-b">CENTRAL</div>
-                   <div className="w-12 h-12 bg-surface rounded-full flex items-center justify-center mb-4 border border-border-strong">💻</div>
-                   <div className="text-sm font-bold text-foreground-muted mb-1">POS & RMS</div>
-                   <div className="text-sm font-bold text-foreground">Order Managed</div>
-                </div>
-
-                <div className="flex justify-center md:-mx-4 z-0"><ArrowRight className="w-5 h-5 text-foreground-muted rotate-90 md:rotate-0" /></div>
-
-                {/* Flow Step 3 */}
-                <div className="bg-surface border border-border-strong p-6 rounded-card flex flex-col items-center text-center relative z-10">
-                   <div className="w-12 h-12 bg-surface rounded-full flex items-center justify-center mb-4 border border-border-strong">🔥</div>
-                   <div className="text-sm font-bold text-foreground-muted mb-1">KITCHEN</div>
-                   <div className="text-sm font-bold text-foreground">KDS Ticket</div>
-                </div>
-             </div>
-
-             <div className="mt-12 bg-surface border border-border rounded-control p-6 max-w-2xl mx-auto flex gap-6 items-center">
-                <div className="bg-accent-soft text-accent-text p-3 rounded-control border border-accent-border/40 shrink-0">
-                   <Check className="w-6 h-6" />
-                </div>
-                <div>
-                   <h4 className="font-bold text-foreground text-sm mb-1">Multiple Orders Supported</h4>
-                   <p className="text-sm text-foreground-body">Customers can place additional orders from the same table. The system associates subsequent orders with the active dining session without creating duplicate checks.</p>
-                </div>
-             </div>
-          </Reveal>
+          <div className="surface-card p-6 sm:p-8">
+            <h3 className="text-lg font-semibold text-foreground">More than one round?</h3>
+            <p className="mt-3 text-sm leading-relaxed text-foreground-body">Additional guest orders can stay with the active table session, so staff have a coherent view of what has been ordered and served.</p>
+            <Link href="/services/restaurant-management-systems#dine-in" className="mt-5 inline-flex min-h-11 items-center font-semibold text-accent-text hover:text-foreground">Explore table management in RMS</Link>
+          </div>
         </div>
       </section>
-
       {/* 25. CORE CAPABILITIES */}
       <section className="section-space">
         <div className="content-shell">
           <SectionHeading
             eyebrow="Everything You Need"
             title="What the Restaurant Gets."
-            description="A unified QR ordering system covering customer experience, operations, sales, and management."
+            description="The guest-facing tools for browsing, customizing, and placing a table order."
             align="center"
           />
 
-          <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-8 md:grid-cols-2">
              {/* Col 1 */}
              <Reveal className="space-y-4">
                 <h4 className="font-bold text-accent-text text-sm border-b border-border pb-2">Customer Experience</h4>
@@ -383,27 +346,6 @@ export default function QRMenuPage() {
                 </ul>
              </Reveal>
 
-             {/* Col 3 */}
-             <Reveal delayMs={100} className="space-y-4">
-                <h4 className="font-bold text-accent-text text-sm border-b border-border pb-2">Restaurant Operations</h4>
-                <ul className="space-y-2 text-sm text-foreground-body">
-                   <li className="flex gap-2 items-start"><Check className="w-4 h-4 text-accent-text shrink-0" /> POS connection</li>
-                   <li className="flex gap-2 items-start"><Check className="w-4 h-4 text-accent-text shrink-0" /> KDS connection</li>
-                   <li className="flex gap-2 items-start"><Check className="w-4 h-4 text-foreground-muted shrink-0" /> Table management sync</li>
-                   <li className="flex gap-2 items-start"><Check className="w-4 h-4 text-foreground-muted shrink-0" /> Central order tracking</li>
-                </ul>
-             </Reveal>
-
-             {/* Col 4 */}
-             <Reveal delayMs={150} className="space-y-4">
-                <h4 className="font-bold text-accent-text text-sm border-b border-border pb-2">Sales & Management</h4>
-                <ul className="space-y-2 text-sm text-foreground-body">
-                   <li className="flex gap-2 items-start"><Check className="w-4 h-4 text-foreground-muted shrink-0" /> Upselling & recommendations</li>
-                   <li className="flex gap-2 items-start"><Check className="w-4 h-4 text-foreground-muted shrink-0" /> Product availability control</li>
-                   <li className="flex gap-2 items-start"><Check className="w-4 h-4 text-foreground-muted shrink-0" /> Multi-branch support</li>
-                   <li className="flex gap-2 items-start"><Check className="w-4 h-4 text-foreground-muted shrink-0" /> Order analytics</li>
-                </ul>
-             </Reveal>
           </div>
         </div>
       </section>
@@ -413,8 +355,8 @@ export default function QRMenuPage() {
         <div className="content-shell text-center max-w-4xl mx-auto">
           <SectionHeading
             eyebrow="Why MhStudio"
-            title="We Don't Just Build a QR Menu. We Build the System Behind It."
-            description="A QR menu by itself is only a digital menu. MhStudio connects the experience to the restaurant's broader digital operation—POS, KDS, Orders, and Table Management—creating a unified ecosystem instead of another isolated tool."
+            title="Give guests a simpler way to order at the table."
+            description="A clear mobile menu helps guests choose confidently. Their order stays connected to the table management and kitchen workflow in the RMS."
             align="center"
           />
 

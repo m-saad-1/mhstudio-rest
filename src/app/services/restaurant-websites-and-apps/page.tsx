@@ -188,36 +188,34 @@ export default function RestaurantWebAndAppPage() {
 
           <Reveal delayMs={100} className="relative h-full w-full">
              {/* Website Visual Representation */}
-             <div className="bg-surface-secondary border border-border rounded-card shadow-card p-4 sm:p-6 flex flex-col gap-4 sm:gap-6">
+             <div className="bg-surface-secondary border border-border rounded-card shadow-card p-3 sm:p-5 grid grid-cols-2 gap-3 sm:gap-4">
                 <Zoom zoomImg={getZoomImage("/images/home-mockup.avif")}>
-                   <div className="relative w-full aspect-[16/10] bg-surface rounded-control shadow-card border border-border-strong overflow-hidden flex flex-col cursor-zoom-in hover:border-accent-border/40 transition-colors">
+                   <div className="relative w-full aspect-[4/5] bg-surface rounded-control shadow-card border border-border-strong overflow-hidden flex flex-col cursor-zoom-in hover:border-accent-border/40 transition-colors">
                       <div className="h-6 sm:h-8 bg-surface border-b border-border-strong flex items-center px-3 gap-1.5 shrink-0">
                          <div className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-surface-secondary"></div>
                          <div className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-surface-secondary"></div>
                          <div className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-surface-secondary"></div>
                       </div>
                       <div className="relative flex-1 w-full">
-                         <Image sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 60px), 576px" fetchPriority="low" src="/images/home-mockup.avif" alt="Homepage UI Mockup" fill className="object-cover object-top" placeholder="blur" blurDataURL={blurData} />
+                         <Image sizes="(max-width: 639px) 45vw, (max-width: 1023px) 44vw, 270px" fetchPriority="low" src="/images/home-mockup.avif" alt="Homepage UI Mockup" fill className="object-cover object-top" placeholder="blur" blurDataURL={blurData} />
                       </div>
                    </div>
                 </Zoom>
-                <div className="grid grid-cols-3 gap-2 sm:gap-4">
                    <Zoom zoomImg={getZoomImage("/images/menu.avif")}>
-                      <div className="relative w-full aspect-[9/16] bg-surface rounded-control shadow-card border border-border-strong overflow-hidden cursor-zoom-in hover:border-accent-border/40 transition-colors">
-                         <Image sizes="(max-width: 639px) calc((100vw - 88px) / 3), (max-width: 1023px) calc((100vw - 140px) / 3), 192px" fetchPriority="low" src="/images/menu.avif" alt="Menu" fill className="object-cover object-top" placeholder="blur" blurDataURL={blurData} />
+                      <div className="relative w-full aspect-[4/5] bg-surface rounded-control shadow-card border border-border-strong overflow-hidden cursor-zoom-in hover:border-accent-border/40 transition-colors">
+                         <Image sizes="(max-width: 639px) 45vw, (max-width: 1023px) 44vw, 270px" fetchPriority="low" src="/images/menu.avif" alt="Menu" fill className="object-cover object-top" placeholder="blur" blurDataURL={blurData} />
                       </div>
                    </Zoom>
                    <Zoom zoomImg={getZoomImage("/images/product.avif")}>
-                      <div className="relative w-full aspect-[9/16] bg-surface rounded-control shadow-card border border-border-strong overflow-hidden cursor-zoom-in hover:border-accent-border/40 transition-colors">
-                         <Image sizes="(max-width: 639px) calc((100vw - 88px) / 3), (max-width: 1023px) calc((100vw - 140px) / 3), 192px" fetchPriority="low" src="/images/product.avif" alt="Product" fill className="object-cover object-top" placeholder="blur" blurDataURL={blurData} />
+                      <div className="relative w-full aspect-[4/5] bg-surface rounded-control shadow-card border border-border-strong overflow-hidden cursor-zoom-in hover:border-accent-border/40 transition-colors">
+                         <Image sizes="(max-width: 639px) 45vw, (max-width: 1023px) 44vw, 270px" fetchPriority="low" src="/images/product.avif" alt="Product" fill className="object-cover object-top" placeholder="blur" blurDataURL={blurData} />
                       </div>
                    </Zoom>
                    <Zoom zoomImg={getZoomImage("/images/checkout.avif")}>
-                      <div className="relative w-full aspect-[9/16] bg-surface rounded-control shadow-card border border-border-strong overflow-hidden cursor-zoom-in hover:border-accent-border/40 transition-colors">
-                         <Image sizes="(max-width: 639px) calc((100vw - 88px) / 3), (max-width: 1023px) calc((100vw - 140px) / 3), 192px" fetchPriority="low" src="/images/checkout.avif" alt="Checkout" fill className="object-cover object-top" placeholder="blur" blurDataURL={blurData} />
+                      <div className="relative w-full aspect-[4/5] bg-surface rounded-control shadow-card border border-border-strong overflow-hidden cursor-zoom-in hover:border-accent-border/40 transition-colors">
+                         <Image sizes="(max-width: 639px) 45vw, (max-width: 1023px) 44vw, 270px" fetchPriority="low" src="/images/checkout.avif" alt="Checkout" fill className="object-cover object-top" placeholder="blur" blurDataURL={blurData} />
                       </div>
                    </Zoom>
-                </div>
              </div>
           </Reveal>
         </div>

@@ -1,6 +1,7 @@
 export type NavItem = {
   label: string;
   href: string;
+  description?: string;
 };
 
 export type Metric = {
@@ -37,17 +38,26 @@ export const siteConfig = {
   description:
     "MhStudio designs and develops high-performance, conversion-focused websites featuring digital showcases, smart integrations, and custom AI assistants.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "saad@mhstudios.online",
-  whatsappHref: process.env.NEXT_PUBLIC_WHATSAPP_URL ?? "https://wa.me/+923429842565",
+  whatsappHref: process.env.NEXT_PUBLIC_WHATSAPP_URL ?? "https://wa.me/923275946947",
   calendarHref: process.env.NEXT_PUBLIC_CALENDAR_URL ?? "https://calendly.com/mhstudio/30min",
   phoneLabel: "WhatsApp consultation",
 };
 
 export const navigationItems: NavItem[] = [
   { label: "Services", href: "/services" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "Resources", href: "/resources" },
   { label: "Templates", href: "/templates" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
+];
+
+export const resourceNavigationItems: NavItem[] = [
+  { label: "All Resources", href: "/resources", description: "Articles, guides, examples, and answers" },
+  { label: "Blogs", href: "/resources/blogs", description: "Practical ideas for restaurant teams" },
+  { label: "Launch Guides", href: "/resources/launch-guides", description: "Plan and test your launch" },
+  { label: "Case Studies", href: "/resources/case-studies", description: "Explore finished concepts" },
+  { label: "FAQs", href: "/resources/faqs", description: "Answers to common questions" },
+  { label: "Our Process", href: "/process", description: "How projects move from idea to launch" },
 ];
 
 export const socialLinks = [
@@ -193,145 +203,61 @@ export const whyChooseItems = [
   },
 ];
 
-export const serviceCards = [
-  {
-    title: "Modern Restaurant Websites",
-    description: "Custom, responsive website builds that showcase your brand, dining experience, and locations.",
-    features: ["Brand story layout", "Multi-location ready", "Fluid responsive design"],
-    icon: "monitor-smartphone",
-  },
-  {
-    title: "Interactive Online Menus",
-    description: "Fast, mobile-optimized digital menus that make browsing dishes and pricing effortless for guests.",
-    features: ["Category navigation", "Dietary filters (e.g., Vegan, GF)", "Dynamic price updates"],
-    icon: "utensils-crossed",
-  },
-  {
-    title: "Online Reservation Systems",
-    description: "Easy connection to OpenTable, Resy, or custom reservation flows to keep tables booked.",
-    features: ["Direct platform widgets", "Custom booking inquiry forms", "Reservation FAQs"],
-    icon: "calendar",
-  },
-  {
-    title: "AI Restaurant Assistants",
-    description: "Intelligent chat and WhatsApp AI assistants to answer ingredient FAQs, automate customer replies, and assist with bookings 24/7.",
-    features: ["WhatsApp AI integration", "Automated booking support", "Menu FAQ responses"],
-    icon: "bot",
-  },
-  {
-    title: "Gallery & Food Showcases",
-    description: "Stunning food photography and interior gallery layouts designed to captivate guests.",
-    features: ["High-speed image loading", "Lightbox gallery overlays", "Ambiance highlight reels"],
-    icon: "images",
-  },
-  {
-    title: "Events & Announcements",
-    description: "Promote holiday menus, wine tastings, private dining options, and local events.",
-    features: ["Announcement banners", "Special menu builders", "Private event booking flows"],
-    icon: "megaphone",
-  },
-  {
-    title: "Local SEO & Map Rankings",
-    description: "Technical search optimization so your restaurant shows up first when customers search nearby.",
-    features: ["Google Business optimization", "Schema markup for menus/hours", "Local keyword targeting"],
-    icon: "map-pinned",
-  },
-  {
-    title: "Performance Optimization",
-    description: "Speed-focused improvements ensuring your pages load instantly even on cellular data.",
-    features: ["95+ Core Web Vitals score", "Advanced image compression", "Instant page transitions"],
-    icon: "zap",
-  },
-  {
-    title: "Hosting & Deployment",
-    description: "End-to-end cloud hosting setup, custom domain connection, SSL security configuration, and smooth production launch.",
-    features: ["Hosting setup & domain connection", "Deployment & SSL configuration", "Production launch & post-support"],
-    icon: "server-cog",
-  },
-  {
-    title: "Website Maintenance & Support",
-    description: "Ongoing support to update your menus, pricing, hours, and announcements without delay.",
-    features: ["Same-day content updates", "Regular backups & health checks", "Security monitoring"],
-    icon: "wrench",
-  },
-  {
-    title: "Online Ordering & Delivery",
-    description: "Complete order management from checkout to customer door with POS sync.",
-    features: ["Cart & checkout flows", "POS/API Integration", "Rider tracking application"],
-    icon: "shopping-bag",
-  },
-  {
-    title: "Restaurant Management Systems",
-    description: "Advanced operational tools for established brands and multi-branch restaurants.",
-    features: ["Supplier & warehouse management", "Multi-branch support", "Centralized admin dashboard"],
-    icon: "building-2",
-  },
-  {
-    title: "Analytics & Automation",
-    description: "Data-driven insights and automated workflows to streamline operations.",
-    features: ["Advanced analytics dashboard", "Customer management profiles", "Automated WhatsApp workflows"],
-    icon: "bar-chart-3",
-  },
-];
-
-
 export const mainServices = [
   {
     title: "Restaurant Websites & Mobile Applications",
     description: "Custom, high-performance websites and branded customer apps designed to showcase your restaurant and drive direct orders.",
+    navDescription: "Brand websites and customer apps",
     points: ["Restaurant websites", "Customer ordering apps", "Branded digital presence", "Website + App ecosystem"],
     icon: "monitor-smartphone",
     href: "/services/restaurant-websites-and-apps"
   },
   {
     title: "Restaurant Management Systems (RMS)",
-    description: "A centralized dashboard to control every aspect of your restaurant operations across one or multiple locations.",
-    points: ["Centralized restaurant dashboard", "Orders & Branches", "Customers & Staff", "Operations & Analytics"],
+    description: "One operational view for orders, dine-in tables, kitchen tickets, inventory, and branches.",
+    navDescription: "Orders, tables, kitchen, and oversight",
+    points: ["Central order status", "Tables & open checks", "Kitchen display workflow", "Inventory & branch reporting"],
     icon: "building-2",
     href: "/services/restaurant-management-systems"
   },
   {
     title: "Point of Sale (POS) Systems",
-    description: "Modern point-of-sale solutions for seamless billing, order processing, and table management.",
-    points: ["Dine-in, Takeaway & Delivery", "Billing & payments", "Tables & KOT", "Customer/order management"],
+    description: "The front-of-house tool for taking orders, managing bills, and accepting payments.",
+    navDescription: "Order entry, billing, and payments",
+    points: ["Staff-entered orders", "Billing & payments", "Receipts & discounts", "RMS order sync"],
     icon: "calculator",
     href: "/services/point-of-sale-systems"
   },
   {
-    title: "Kitchen Display Systems (KDS)",
-    description: "Digital screens that replace paper tickets, organizing your kitchen workflow and preparation queue in real time.",
-    points: ["Digital kitchen tickets", "Order queue & Status management", "Preparation workflow", "KOT replacement/digitalization"],
-    icon: "chef-hat",
-    href: "/services/kitchen-display-systems"
-  },
-  {
     title: "Online Ordering Systems",
-    description: "Commission-free ordering experiences for pickup and delivery, directly integrated with your website and POS.",
-    points: ["Direct website & mobile ordering", "Pickup & Delivery", "Menu/customization", "Checkout, payments & order management"],
+    description: "A direct customer checkout for pickup and delivery on your own website or app.",
+    navDescription: "Direct pickup and delivery checkout",
+    points: ["Branded menu & cart", "Pickup & delivery checkout", "Payments & modifiers", "RMS order handoff"],
     icon: "shopping-bag",
     href: "/services/online-ordering-systems"
   },
   {
     title: "Delivery & Fleet Management",
-    description: "Tools to manage your own delivery riders, track orders live, and streamline your dispatch operations.",
-    points: ["Own rider management", "Live delivery tracking & Dispatch", "Delivery zones & Delivery partners", "Rider assignment & performance"],
+    description: "Dispatch and rider tools for the last mile after an order is ready.",
+    navDescription: "Dispatch, riders, and delivery tracking",
+    points: ["Rider assignment", "Delivery zones", "Live status & tracking", "Dispatch performance"],
     icon: "bike",
     href: "/services/delivery-and-fleet-management"
   },
   {
-    title: "Dine-In & Table Management",
-    description: "Visual table management to optimize seating, handle open checks, and improve the dine-in guest experience.",
-    points: ["Digital floor plan", "Table status & Table orders", "Open checks & Billing", "QR ordering"],
-    icon: "armchair",
-    href: "/services/dine-in-table-management"
-  },
-  {
     title: "QR Menu & Self-Ordering",
-    description: "Contactless dining experiences allowing guests to view menus and place orders directly from their tables.",
-    points: ["Table-specific QR", "Digital menu", "Customer self-ordering", "Dine-in order integration"],
+    description: "The guest-facing table menu and self-ordering experience.",
+    navDescription: "Mobile table menus and self-ordering",
+    points: ["Table-specific QR codes", "Mobile menu browsing", "Guest-selected modifiers", "Orders linked to the table"],
     icon: "qr-code",
     href: "/services/qr-menu-self-ordering"
   }
+];
+
+export const serviceNavigationItems: NavItem[] = [
+  { label: "All Services", href: "/services", description: "See the complete restaurant technology offering" },
+  ...mainServices.map(({ title, href, navDescription }) => ({ label: title, href, description: navDescription })),
+  { label: "Supporting Services", href: "/services/supporting-services", description: "CRM, loyalty, inventory, AI, and integrations" },
 ];
 
 export const supportingServicesCategories = [
@@ -948,28 +874,8 @@ export const portfolioItems: PortfolioItem[] = [
     development: "Implemented fast-loading visual assets to maintain performance while delivering a rich, energetic experience.",
   },
   {
-    slug: "template-2",
-    title: "Template 2",
-    category: "Restaurant",
-    clientType: "Fast Food",
-    shortDescription: "A modern template designed for quick service, signature dishes, and a seamless online ordering experience.",
-    overview: "This template offers a high-energy platform to communicate dynamic menus and facilitate quick orders.",
-    industry: "Restaurant",
-    technologies: ["Next.js", "Tailwind CSS", "Online Ordering", "Performance"],
-    features: ["Dynamic menu", "Online ordering flow", "Mobile-optimized experience", "Fast load times"],
-    image: "/images/Template (2).png",
-    imageAlt: "Template 2 website preview",
-    liveHref: "https://imbisspk.vercel.app/",
-    performance: "98/100 Core Web Vitals score",
-    results: ["Increased online orders", "Improved menu loading speed", "Streamlined mobile experience"],
-    challenge: "Structuring a fast-food menu in a way that remains incredibly fast and readable on mobile devices.",
-    goals: ["Optimize menu readability", "Drive online pickup orders", "Enhance user experience"],
-    design: "Vibrant, energetic design with bold colors and clear navigation for quick ordering.",
-    development: "Focus placed on optimizing image delivery for fast performance and building a seamless ordering experience.",
-  },
-  {
     slug: "cs-fire-burgers",
-    title: "Template 3",
+    title: "Template 2",
     category: "Restaurant",
     clientType: "Fast Food",
     shortDescription: "A vibrant burger joint website showcasing mouth-watering burgers, exclusive deals, and a fiery brand identity.",
@@ -989,7 +895,7 @@ export const portfolioItems: PortfolioItem[] = [
   },
   {
     slug: "hambrg",
-    title: "Template 4",
+    title: "Template 3",
     category: "Restaurant",
     clientType: "Fast Food",
     shortDescription: "A dynamic fast-food restaurant website emphasizing quick service, signature burgers, and a seamless online ordering experience.",

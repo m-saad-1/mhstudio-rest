@@ -6,6 +6,7 @@ const PricingGrid = dynamic(() => import("@/components/marketing/pricing-grid").
 export const metadata: Metadata = {
   title: "Pricing",
   description: "Explore MhStudio Launch, Growth, Scale AI, and Enterprise website packages for local businesses.",
+  robots: { index: false, follow: false },
 };
 
 export default function PricingPage() {

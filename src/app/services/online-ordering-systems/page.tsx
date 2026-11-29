@@ -375,50 +375,21 @@ export default function OnlineOrderingSystemsPage() {
         </div>
       </section>
 
-      {/* 16. CONNECTED TO POS & RMS */}
+      {/* Operations handoff */}
       <section className="section-space">
-        <div className="content-shell text-center max-w-4xl mx-auto">
+        <div className="content-shell grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <SectionHeading
-            eyebrow="Connected Restaurant Operations"
-            title="Your Online Orders Shouldn't Become Another Separate System."
-            description="Online ordering can become part of the restaurant's broader operating ecosystem. Orders flow into the systems responsible for order management, POS, KDS, delivery, customers, and analytics."
-            align="center"
+            eyebrow="Operations handoff"
+            title="A direct order needs a clear next step."
+            description="Online ordering handles the guest's menu, cart, checkout, and confirmation. The RMS takes over the operational record and connects the kitchen and fulfillment teams."
           />
-
-          <Reveal delayMs={100} className="mt-16 w-full max-w-2xl mx-auto bg-surface border border-border p-8 rounded-card shadow-card">
-             <div className="flex flex-col items-center">
-                <div className="text-sm font-bold text-foreground-muted tracking-wider mb-2">CUSTOMER</div>
-                <ArrowRight className="w-5 h-5 text-foreground-muted rotate-90 mb-2" />
-                <div className="bg-surface-secondary text-foreground-body px-6 py-2 rounded-tag text-sm font-semibold mb-2">WEBSITE / APP</div>
-                <ArrowRight className="w-5 h-5 text-foreground-muted rotate-90 mb-2" />
-
-                <div className="bg-accent-soft border border-accent-border/40 px-8 py-3 rounded-control text-accent-text font-bold tracking-widest text-lg shadow-card mb-2 relative z-10 w-full max-w-xs">
-                   ONLINE ORDERING
-                </div>
-
-                <ArrowRight className="w-5 h-5 text-accent-text rotate-90 mb-2" />
-                <div className="bg-surface-secondary text-foreground px-12 py-2 rounded-tag text-sm font-bold border border-border-strong tracking-wider">RMS</div>
-
-                <div className="flex w-full justify-center mt-4 relative max-w-xs mx-auto">
-                   <div className="absolute top-[-16px] left-[15%] right-[15%] h-[16px] border-l-2 border-r-2 border-t-2 border-border-strong rounded-t-lg z-0"></div>
-                   <div className="absolute top-[-16px] left-1/2 w-[2px] h-[16px] bg-surface-secondary -translate-x-1/2 z-0"></div>
-
-                   <div className="flex justify-between w-[80%] z-10">
-                      <div className="bg-surface border border-border-strong text-sm font-bold text-foreground-body px-4 py-2 rounded-tag shadow-card">POS</div>
-                      <div className="bg-surface border border-border-strong text-sm font-bold text-foreground-body px-4 py-2 rounded-tag shadow-card">KDS</div>
-                      <div className="bg-surface border border-border-strong text-sm font-bold text-foreground-body px-4 py-2 rounded-tag shadow-card">DELIVERY</div>
-                   </div>
-                </div>
-
-                <div className="w-[70%] h-[16px] border-b-2 border-l-2 border-r-2 border-border-strong rounded-b-lg mt-4 relative max-w-[250px] mx-auto">
-                   <div className="absolute bottom-[-20px] left-1/2 w-[2px] h-[20px] bg-surface-secondary -translate-x-1/2"></div>
-                </div>
-                <div className="text-sm font-bold text-success tracking-wider mt-6">OPERATIONS / FULFILLMENT</div>
-             </div>
-          </Reveal>
+          <div className="surface-card p-6 sm:p-8">
+            <h3 className="text-lg font-semibold text-foreground">From checkout to preparation</h3>
+            <p className="mt-3 text-sm leading-relaxed text-foreground-body">The guest chooses pickup or delivery. Their order then enters the restaurant's management workflow with its items, modifiers, and fulfillment details intact.</p>
+            <Link href="/services/restaurant-management-systems" className="mt-5 inline-flex min-h-11 items-center font-semibold text-accent-text hover:text-foreground">Explore the RMS workflow</Link>
+          </div>
         </div>
       </section>
-
       {/* 26. CORE CAPABILITIES */}
       <section className="section-space section-divider bg-surface-secondary">
         <div className="content-shell">

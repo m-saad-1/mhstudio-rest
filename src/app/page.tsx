@@ -13,7 +13,7 @@ import { getIcon } from "@/components/ui/icon-map";
 import {
   faqs,
   leftFaqs,
-  serviceCards, mainServices,
+  mainServices,
   websiteFeatures,
 } from "@/data/site-content";
 
@@ -23,28 +23,14 @@ const clientLogos = Array.from(
 );
 
 export default function Home() {
-  const homeServiceTitles = [
-    "Restaurant Websites & Mobile Applications",
-    "Restaurant Management Systems (RMS)",
-    "Point of Sale (POS) Systems",
-    "Online Ordering Systems",
-    "Kitchen Display Systems (KDS)",
-    "Dine-In & Table Management",
-    "QR Menu & Self-Ordering"
-  ];
-
-  const homeServiceCards = homeServiceTitles
-    .map(title => mainServices.find(service => service.title === title) || serviceCards.find(service => service.title === title))
-    .filter((service): service is Exclude<typeof service, undefined> => !!service);
+  const homeServiceCards = mainServices;
 
   const serviceImages: Record<string, { name: ResponsiveImageName; alt: string }> = {
     "Restaurant Websites & Mobile Applications": { name: "web-and-app", alt: "Restaurant website and mobile app showcase" },
     "Restaurant Management Systems (RMS)": { name: "rms-dashboard", alt: "Restaurant management dashboard" },
     "Point of Sale (POS) Systems": { name: "pos", alt: "Restaurant point of sale dashboard" },
     "Online Ordering Systems": { name: "online-ordering", alt: "Online restaurant ordering experience" },
-    "Kitchen Display Systems (KDS)": { name: "kds", alt: "Kitchen display system" },
     "Delivery & Fleet Management": { name: "device-showcase", alt: "Delivery and fleet management tools" },
-    "Dine-In & Table Management": { name: "dine-in", alt: "Restaurant table management dashboard" },
     "QR Menu & Self-Ordering": { name: "qr-menu", alt: "QR menu and self-ordering menu" },
   };
 
