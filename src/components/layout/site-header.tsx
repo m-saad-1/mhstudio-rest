@@ -17,16 +17,23 @@ function NavDropdown({ label, items, active, pathname, mobile = false, onNavigat
     const onPointerDown = (event: PointerEvent) => {
       if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
     };
+    const onNavigationClick = (event: MouseEvent) => {
+      if (event.target instanceof Element && event.target.closest("a[href]")) setOpen(false);
+    };
     document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
+    document.addEventListener("click", onNavigationClick);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("click", onNavigationClick);
+    };
   }, []);
 
   return (
-    <div ref={ref} className={`${mobile ? "mobile-nav-dropdown" : "nav-dropdown"} ${open ? "is-open" : ""}`} onMouseEnter={() => { if (!mobile) setOpen(true); }} onMouseLeave={() => { if (!mobile) setOpen(false); }} onKeyDown={(event) => {
+    <div ref={ref} className={`${mobile ? "mobile-nav-dropdown" : "nav-dropdown"} ${open ? "is-open" : ""}`} onMouseEnter={() => { if (!mobile) setOpen(true); }} onMouseLeave={() => { if (!mobile) setOpen(false); }} onBlurCapture={(event) => { if (!ref.current?.contains(event.relatedTarget as Node)) setOpen(false); }} onKeyDown={(event) => {
       if (event.key === "Escape") { setOpen(false); ref.current?.querySelector("button")?.focus(); }
       if (event.key === "ArrowDown" && document.activeElement === ref.current?.querySelector("button")) { event.preventDefault(); setOpen(true); requestAnimationFrame(() => ref.current?.querySelector("a")?.focus()); }
     }}>
-      <button type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((current) => mobile || !window.matchMedia("(hover: hover)").matches ? !current : true)} className={mobile ? `flex min-h-12 w-full cursor-pointer items-center justify-between rounded-control px-4 py-3 text-lg font-semibold transition-colors hover:bg-surface-secondary ${active ? "bg-accent-soft text-accent-text" : "text-foreground"}` : `nav-dropdown-trigger inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control px-3 text-sm font-semibold transition-colors ${active ? "bg-accent-soft text-accent-text" : "text-foreground-body"}`}>
+      <button type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((current) => !current)} className={mobile ? `flex min-h-12 w-full cursor-pointer items-center justify-between rounded-control px-4 py-3 text-lg font-semibold transition-colors hover:bg-surface-secondary ${active ? "bg-accent-soft text-accent-text" : "text-foreground"}` : `nav-dropdown-trigger inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control px-3 text-sm font-semibold transition-colors ${active ? "bg-accent-soft text-accent-text" : "text-foreground-body"}`}>
         {label}<ChevronDown aria-hidden="true" className="h-4 w-4 transition-transform duration-200" />
       </button>
       <div id={panelId} className={mobile ? "mobile-nav-dropdown-panel" : `nav-dropdown-menu ${label === "Services" ? "services-menu" : "resources-menu"}`}>

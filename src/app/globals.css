@@ -157,7 +157,6 @@
   .site-footer a { display: inline-flex; min-height: 36px; align-items: center; border-radius: var(--ui-radius-tag); }
   .nav-dropdown { position: relative; }
   .nav-dropdown:not(.is-open) > .nav-dropdown-menu, .mobile-nav-dropdown:not(.is-open) > .mobile-nav-dropdown-panel { display: none; }
-  @media (hover: hover) { .nav-dropdown:not(.is-open):hover > .nav-dropdown-menu, .nav-dropdown:not(.is-open):focus-within > .nav-dropdown-menu { display: grid; } }
   .nav-dropdown.is-open button svg, .mobile-nav-dropdown.is-open button svg { transform: rotate(180deg); }
   .nav-dropdown-trigger:hover, .nav-dropdown-trigger:focus-visible, .nav-dropdown.is-open .nav-dropdown-trigger { background: var(--accent-soft); color: var(--accent-text); }
   .nav-dropdown-menu { position: absolute; top: 100%; left: 50%; z-index: 60; display: grid; width: min(21rem, calc(100vw - 32px)); max-height: min(75vh, 39rem); overflow-y: auto; gap: 4px; transform: translateX(-50%); border: 1px solid var(--border-strong); border-radius: var(--ui-radius-card); background: var(--card-background); padding: 10px; box-shadow: var(--elevation-dialog); }
