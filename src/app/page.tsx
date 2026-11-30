@@ -8,6 +8,7 @@ import Check from "lucide-react/dist/esm/icons/check";
 import { FaqAccordion } from "@/components/heavy-client-components";
 import { HeroSection } from "@/components/marketing/hero-section";
 import { Reveal } from "@/components/ui/reveal";
+import { LogoMarqueeLoader } from "@/components/ui/logo-marquee-loader";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getIcon } from "@/components/ui/icon-map";
 import {
@@ -289,6 +290,7 @@ export default function Home() {
             align="center"
           />
           <div className="logo-marquee" aria-label="Client brands">
+            <LogoMarqueeLoader />
             <div className="logo-marquee-track">
               {[...clientLogos, ...clientLogos].map((src, index) => (
                 <span key={`${src}-${index}`} className="logo-marquee-item">
@@ -300,7 +302,7 @@ export default function Home() {
                     className="h-16 w-auto max-w-[180px] object-contain"
                     sizes="180px"
                     quality={50}
-                    loading="eager"
+                    loading={index < 4 ? "eager" : "lazy"}
                     fetchPriority="low"
                     aria-hidden={index >= clientLogos.length}
                   />
