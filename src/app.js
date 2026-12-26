@@ -1,8 +1,5 @@
-﻿import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { refraction } from "./refraction.js";
 import { metal } from "./metal.js";
-gsap.registerPlugin(ScrollTrigger);
 /** @param {Document|Element} [root] */
 const one = (s, root = document) => /** @type {any} */ (root.querySelector(s));
 const all = (s, root = document) => Array.from(root.querySelectorAll(s));
@@ -16,31 +13,75 @@ const motion = one("#motion");
 let dispose = () => {};
 function applyMotion() {
   document.documentElement.classList.toggle("paused", paused);
-  motion.textContent = paused ? "Enable motion" : "Pause motion";
+  const label = paused ? "Enable motion" : "Pause motion";
+  if (motion.textContent !== label) motion.textContent = label;
   dispose();
   if (paused) {
     dispose = () => {};
     return;
   }
+
+  const controller = new AbortController();
+  const { signal } = controller;
   let stopMetal = () => {},
-    stopImage = () => {};
-  if (document.createElement("canvas").getContext("webgl2")) {
-    try {
-      stopMetal = metal();
-    } catch (e) {
-      console.warn("Using still artwork", e);
-    }
+    stopImage = () => {},
+    stopTrail = () => {},
+    ctx;
+  function startScene() {
+    if (!signal.aborted) stopMetal = metal();
   }
-  if (fine.matches) stopImage = refraction();
-  const stopTrail = fine.matches ? trail() : () => {};
-  const ctx = gsap.context(choreograph);
+  if (document.readyState === "complete") startScene();
+  else
+    addEventListener(
+      "load",
+      () => requestAnimationFrame(() => requestAnimationFrame(startScene)),
+      { once: true, signal },
+    );
+  if (fine.matches) {
+    addEventListener(
+      "pointermove",
+      () => {
+        stopTrail = trail();
+      },
+      { once: true, signal },
+    );
+    function onImage(e) {
+      if (!e.target.closest("img")) return;
+      stopImage = refraction();
+      document.removeEventListener("pointerover", onImage);
+    }
+    document.addEventListener("pointerover", onImage, { signal });
+  }
+  // ScrollTrigger is needed only when the page starts moving. Prefetch on intent.
+  const load = () => import("./scroll.js").catch(() => null);
+  function activate() {
+    load()
+      .then((module) => {
+        if (signal.aborted || !module) return;
+        document.documentElement.classList.add("scroll-ready");
+        ctx = module.begin();
+        refresh = module.refresh;
+      })
+      .catch(() => {
+        /* Content is fully rendered even when motion is unavailable. */
+      });
+  }
+  if (document.readyState === "complete" && scrollY > 0) activate();
+  else {
+    for (const name of ["wheel", "touchstart"])
+      addEventListener(name, load, { once: true, passive: true, signal });
+    addEventListener("scroll", activate, { once: true, passive: true, signal });
+  }
   dispose = () => {
-    ctx.revert();
+    controller.abort();
+    refresh = () => {};
+    ctx?.revert();
     stopMetal();
     stopImage();
     stopTrail();
   };
 }
+let refresh = () => {};
 motion.onclick = () => {
   paused = !paused;
   try {
@@ -134,369 +175,65 @@ function trail() {
     size();
   };
 }
-function split(el, words = false) {
-  let parts = el.textContent.split(words ? " " : "");
-  el.setAttribute("aria-label", el.textContent);
-  el.replaceChildren(
-    ...parts.map((t) => {
-      const s = document.createElement("span");
-      s.textContent = t + (words ? " " : "");
-      return s;
-    }),
-  );
-  return el.children;
-}
-function choreograph() {
-  const hero = one(".hero");
-  if (hero) {
-    gsap.to(".hero h1", {
-      yPercent: -44,
-      scale: 0.87,
-      rotateX: 25,
-      transformPerspective: 900,
-      ease: "none",
-      scrollTrigger: {
-        trigger: hero,
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      },
-    });
-    gsap.to(".hero", {
-      backgroundColor: "#661d05",
-      scrollTrigger: {
-        trigger: hero,
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      },
-    });
-    const belt = one(".ribbon>div");
-    const tilt = gsap.quickTo(belt, "skewX", {
-      duration: 0.42,
-      ease: "power2.out",
-    });
-    gsap.to(belt, {
-      xPercent: -32,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".ribbon",
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 0.6,
-        onUpdate: (self) =>
-          tilt(gsap.utils.clamp(-11, 11, self.getVelocity() / -270)),
-      },
-    });
-    const words = one(".reveal");
-    gsap.from(split(words, true), {
-      opacity: 0.28,
-      stagger: 0.1,
-      scrollTrigger: {
-        trigger: words,
-        start: "top 90%",
-        end: "bottom 52%",
-        scrub: true,
-      },
-    });
-    const titles = all(".kinetic h2");
-    const seq = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".sequence",
-        start: "top top",
-        end: "bottom bottom",
-        scrub: true,
-      },
-    });
-    titles
-      .slice(1)
-      .forEach((el, i) =>
-        seq
-          .to(
-            titles[i],
-            { autoAlpha: 0, scale: 1.35, rotateX: 70, duration: 0.38 },
-            i + 0.48,
-          )
-          .fromTo(
-            el,
-            { autoAlpha: 0, scale: 0.75, rotateX: -70 },
-            { autoAlpha: 1, scale: 1, rotateX: 0, duration: 0.4 },
-            i + 0.6,
-          ),
-      );
-  }
-  for (const el of all(".study .plate,.philosophy .plate")) {
-    gsap.from(el, {
-      clipPath: "inset(8% 0 28% 0)",
-      scrollTrigger: {
-        trigger: el,
-        start: "top 100%",
-        end: "center 72%",
-        scrub: true,
-      },
-    });
-    gsap.from(one("img", el), {
-      scale: el.classList.contains("project-art") ? 1.045 : 1.17,
-      ease: "none",
-      scrollTrigger: {
-        trigger: el,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: true,
-      },
-    });
-  }
-  if (one(".diagram")) {
-    gsap.to(".diagram svg", {
-      rotation: 210,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".processGrid",
-        start: "top center",
-        end: "bottom center",
-        scrub: true,
-      },
-    });
-    all(".diagram ellipse").forEach((node, i) =>
-      gsap.to(node, {
-        attr: { ry: 110 - i * 10 },
-        scrollTrigger: {
-          trigger: ".processGrid",
-          start: "top center",
-          end: "bottom center",
-          scrub: true,
-        },
-      }),
-    );
-  }
-  gsap.from(".end .word", {
-    yPercent: 80,
-    skewX: -8,
-    scrollTrigger: {
-      trigger: "footer",
-      start: "bottom 140%",
-      end: "bottom bottom",
-      scrub: true,
-    },
-  });
-  if (one(".title"))
-    gsap.from(".title h1", {
-      clipPath: "inset(0 0 100% 0)",
-      y: 32,
-      duration: 0.8,
-      ease: "power3.out",
-      clearProps: "all",
-    });
-  if (one(".gallery"))
-    ScrollTrigger.create({
-      trigger: ".gallery",
-      start: "top 80%",
-      once: true,
-      onEnter: demo,
-    });
-}
-async function opening() {
-  document.documentElement.classList.remove("booting");
-  one("#boot")?.remove();
-  if (!one(".hero") || paused || scrollY > 50) return;
-  let first = true;
-  try {
-    first = !sessionStorage.seen;
-    sessionStorage.seen = "1";
-  } catch {}
-  const tl = gsap.timeline({ defaults: { ease: "power3.out" }, paused: true });
-  const chars = split(one("h1 .word"));
-  let loader;
-  if (first) {
-    loader = document.createElement("div");
-    loader.className = "loader";
-    loader.setAttribute("aria-hidden", "true");
-    loader.append(
-      one(".mark").cloneNode(true),
-      document.createElement("strong"),
-    );
-    document.body.append(loader);
-    const mark = one("svg", loader),
-      counter = one("strong", loader);
-    const pieces = [0, 1, 2].map((i) => {
-      let piece = mark.cloneNode(true);
-      piece.style.position = "absolute";
-      piece.style.clipPath =
-        "inset(0 " + (2 - i) * 33.33 + "% 0 " + i * 33.33 + "%)";
-      loader.append(piece);
-      return piece;
-    });
-    mark.remove();
-    const name = document.createElement("div");
-    name.className = "signature";
-    name.textContent = "MhStudio";
-    loader.append(name);
-    const letters = split(name);
-    const sparks = Array.from({ length: 17 }, (_, i) => {
-      const dot = document.createElement("i");
-      dot.style.transform = "rotate(" + i * 137 + "deg)";
-      loader.append(dot);
-      return dot;
-    });
-    gsap.from(letters, {
-      yPercent: 100,
-      stagger: 0.035,
-      duration: 0.45,
-      ease: "power3.out",
-    });
-    gsap.set(sparks, { opacity: 0 });
-    let progress = 0;
-    counter.textContent = "000";
-    const ready = [
-      document.fonts.ready,
-      one(".feature img").decode(),
-      new Promise((resolve) => requestAnimationFrame(() => resolve(true))),
-    ];
-    await Promise.race([
-      Promise.allSettled(
-        ready.map((p) =>
-          p.finally(() => {
-            counter.textContent = String(
-              Math.round((++progress * 100) / 3),
-            ).padStart(3, "0");
-          }),
-        ),
-      ),
-      new Promise((r) => setTimeout(r, 3000)),
-    ]);
-    tl.from(pieces, {
-      x: (i) => (i - 1) * 120,
-      y: (i) => (i === 1 ? -85 : 80),
-      rotate: (i) => i * 18 - 18,
-      duration: 0.42,
-      stagger: 0.045,
-    })
-      .to(loader, { backgroundColor: "#cd4811", duration: 0.28 }, 0.31)
-      .fromTo(
-        sparks,
-        { opacity: 1, scale: 0.25 },
-        {
-          opacity: 0,
-          x: (i) => innerWidth * 0.5 * Math.cos(i * 137),
-          y: (i) => innerHeight * 0.65 * Math.sin(i * 137),
-          scale: 3,
-          duration: 0.55,
-          stagger: 0.006,
-          immediateRender: false,
-        },
-        0.33,
-      )
-      .to(name, { y: 25, opacity: 0, duration: 0.26 }, 0.46)
-      .to(pieces, { scale: 8, opacity: 0, duration: 0.45 }, 0.44)
-      .to(
-        loader,
-        {
-          keyframes: [
-            { clipPath: "ellipse(110% 135% at 50% 0%)" },
-            { clipPath: "ellipse(74% 60% at 45% 0%)" },
-            { clipPath: "ellipse(88% 0% at 60% 0%)" },
-          ],
-          duration: 0.67,
-          onComplete: () => loader.remove(),
-        },
-        0.48,
-      );
-  }
-  const start = first ? 0.65 : 0;
-  tl.from(
-    chars,
-    {
-      yPercent: 105,
-      rotationX: -74,
-      transformPerspective: 600,
-      clipPath: "inset(0 0 100% 0)",
-      duration: 0.84,
-      stagger: 0.043,
-      clearProps: "all",
-    },
-    start,
-  )
-    .from(
-      ".hero .scene",
-      {
-        scale: 0.83,
-        opacity: 0,
-        yPercent: 5,
-        duration: 1.4,
-        ease: "power2.out",
-        clearProps: "all",
-      },
-      start,
-    )
-    .from(
-      "header,.heroBase,h1 sup",
-      { opacity: 0, y: 12, duration: 0.48, stagger: 0.09, clearProps: "all" },
-      start + 0.4,
-    );
-  if (paused || scrollY > 50) {
-    tl.progress(1);
-    loader?.remove();
-  } else tl.play();
-  const finish = () => {
-    tl.progress(1);
-    loader?.remove();
-  };
-  addEventListener("keydown", finish, { once: true });
-  setTimeout(finish, 3600);
-}
+
 const menu = one("dialog");
 const openMenu = one(".burger");
+function play(el, frames, duration, delay = 0) {
+  for (const animation of el.getAnimations()) animation.cancel();
+  if (!paused)
+    return el.animate(frames, {
+      duration,
+      delay,
+      easing: "cubic-bezier(.2,.75,.2,1)",
+      fill: "backwards",
+    });
+}
 openMenu.onclick = () => {
   menu.showModal();
-  gsap.killTweensOf(menu);
-  gsap.fromTo(
+  play(
     menu,
-    { clipPath: "inset(0 0 100% 0)" },
-    {
-      clipPath: "inset(0% 0% 0% 0%)",
-      duration: paused ? 0 : 0.4,
-      ease: "power3.out",
-    },
+    [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0)" }],
+    400,
   );
-  if (!paused)
-    gsap.fromTo(
-      ".menuBody a",
-      { y: 45, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.38, stagger: 0.04, overwrite: true },
-    );
+  all(".menuBody a").forEach((a, i) =>
+    play(
+      a,
+      [
+        { transform: "translateY(45px)", opacity: 0 },
+        { transform: "none", opacity: 1 },
+      ],
+      380,
+      i * 40,
+    ),
+  );
 };
-one(".close").onclick = () =>
-  gsap.to(menu, {
-    clipPath: "inset(0 0 100% 0)",
-    duration: paused ? 0 : 0.3,
-    overwrite: true,
-    onComplete: () => menu.close(),
-  });
+one(".close").onclick = () => {
+  const exit = play(
+    menu,
+    [{ clipPath: "inset(0)" }, { clipPath: "inset(0 0 100% 0)" }],
+    300,
+  );
+  if (exit) exit.onfinish = () => menu.close();
+  else menu.close();
+};
 for (const a of all("[data-photo]")) {
   a.onpointerenter = a.onfocus = () => {
     const img = one("dialog img");
     img.src = "/" + a.dataset.photo + ".webp";
-    if (!paused)
-      gsap.fromTo(
-        img,
-        { scale: 1.12 },
-        { scale: 1, overwrite: true, duration: 0.6 },
-      );
+    play(img, [{ transform: "scale(1.12)" }, { transform: "none" }], 600);
   };
 }
 for (const a of all(".action,.logo")) {
   a.onpointermove = (e) => {
     if (paused || !fine.matches) return;
     const r = a.getBoundingClientRect();
-    gsap.to(a, {
-      x: (e.clientX - r.left - r.width / 2) * 0.14,
-      y: (e.clientY - r.top - r.height / 2) * 0.22,
-      overwrite: true,
-      duration: 0.22,
-    });
+    a.style.translate =
+      (e.clientX - r.left - r.width / 2) * 0.14 +
+      "px " +
+      (e.clientY - r.top - r.height / 2) * 0.22 +
+      "px";
   };
-  a.onpointerleave = () =>
-    gsap.to(a, { x: 0, y: 0, duration: 0.34, overwrite: true });
+  a.onpointerleave = () => a.style.removeProperty("translate");
 }
 all(".columns a").forEach((a, i) => {
   a.onfocus =
@@ -519,7 +256,7 @@ all(".filters button").forEach(
         all(".study").forEach(
           (x) => (x.hidden = !!i && !x.dataset.scope.includes(String(i - 1))),
         );
-        ScrollTrigger.refresh();
+        refresh();
       };
       if (!paused && document.startViewTransition) {
         const transition = document.startViewTransition(update);
@@ -529,49 +266,22 @@ all(".filters button").forEach(
       } else update();
     }),
 );
+
 all("details").forEach(
   (d) =>
     (d.ontoggle = () => {
-      if (d.open && !paused)
-        gsap.fromTo(
+      if (d.open)
+        play(
           one("p", d),
-          { height: 0, opacity: 0 },
-          {
-            height: "auto",
-            opacity: 1,
-            duration: 0.32,
-            overwrite: true,
-            onComplete: () => ScrollTrigger.refresh(),
-          },
+          [
+            { opacity: 0, transform: "translateY(-.6rem)" },
+            { opacity: 1, transform: "none" },
+          ],
+          320,
         );
-      else ScrollTrigger.refresh();
+      refresh();
     }),
 );
-function demo() {
-  if (paused) return;
-  gsap.fromTo(
-    ".demo .plate",
-    { yPercent: 25, clipPath: "inset(0 0 100% 0)" },
-    {
-      yPercent: 0,
-      clipPath: "inset(0% 0% 0% 0%)",
-      duration: 0.85,
-      stagger: 0.13,
-      overwrite: true,
-    },
-  );
-  gsap.fromTo(
-    ".demo img",
-    { scale: 1.06, xPercent: -2 },
-    {
-      scale: 1,
-      xPercent: 0,
-      duration: 1.45,
-      ease: "power3.out",
-      overwrite: true,
-    },
-  );
-}
 const viewer = one(".viewer");
 if (viewer) {
   const img = one("img", viewer),
@@ -603,12 +313,7 @@ if (viewer) {
       viewer.showModal();
       display(button.dataset.device);
       viewport.focus({ preventScroll: true });
-      if (!paused)
-        gsap.fromTo(
-          viewer,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.2, overwrite: true },
-        );
+      play(viewer, [{ opacity: 0 }, { opacity: 1 }], 200);
     };
   for (const button of all("[data-view]", viewer))
     button.onclick = () => display(button.dataset.view);
@@ -669,7 +374,7 @@ if (form) {
   };
 }
 applyMotion();
-opening();
+
 addEventListener("pagehide", (e) => {
   if (!e.persisted) dispose();
 });

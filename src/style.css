@@ -98,7 +98,7 @@ h3 {
 p {
   max-width: 49ch;
   line-height: 1.45;
-  text-wrap: pretty;
+  text-wrap: wrap;
 }
 small,
 .label,
@@ -151,7 +151,7 @@ dialog {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: url(/grain.webp);
+  background: url(/grain-tile.webp);
   mix-blend-mode: overlay;
   opacity: 0.16;
   z-index: 4;
@@ -349,15 +349,33 @@ figure {
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  background: url(/still.webp) 50% 70% / min(54vw, 72svh) auto no-repeat;
+  background: none 50% 75% / min(54vw, 72svh) auto no-repeat;
 }
 .scene canvas {
   width: 100%;
   height: 100%;
   display: block;
 }
-.scene.live {
-  background: none;
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  transition: opacity 0.36s ease;
+}
+.scene canvas {
+  opacity: 0;
+  transition: opacity 0.36s ease;
+}
+.scene.live canvas {
+  opacity: 1;
+}
+.scene.live::before {
+  opacity: 0;
+}
+
+.scene::before {
+  background-image: url(/copper.webp);
 }
 .hero:before {
   content: "";
@@ -811,26 +829,6 @@ button:disabled {
 #cursor:empty {
   display: none;
 }
-.loader {
-  position: fixed;
-  inset: 0;
-  background: var(--ink);
-  color: var(--paper);
-  z-index: 20;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-.loader .mark {
-  width: 23vw;
-  color: var(--copper);
-}
-.loader strong {
-  position: absolute;
-  right: 4vw;
-  bottom: 4vw;
-  font: 1.5rem monospace;
-}
 @media (max-width: 1000px) {
   header nav {
     left: 43%;
@@ -1116,6 +1114,9 @@ button:disabled {
 }
 
 @media (max-width: 760px) {
+  .scene::before {
+    background-image: url(/copper-sm.webp);
+  }
   .hero .scene {
     background-size: min(92vw, 56svh) auto;
   }
@@ -1149,36 +1150,6 @@ button:disabled {
     margin-top: 90px;
   }
 }
-#boot {
-  display: none;
-}
-.booting #boot {
-  display: grid;
-  position: fixed;
-  inset: 0;
-  place-items: center;
-  z-index: 19;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 3rem;
-  letter-spacing: -0.07em;
-}
-.loader .signature {
-  display: flex;
-  position: absolute;
-  left: 4vw;
-  bottom: 4vw;
-  font-size: 2rem;
-  overflow: hidden;
-  line-height: 1.1;
-  letter-spacing: -0.065em;
-}
-.loader i {
-  position: absolute;
-  background: var(--paper);
-  width: 2px;
-  height: 7px;
-}
 .ribbon {
   background: var(--orange);
   color: var(--paper);
@@ -1202,11 +1173,7 @@ button:disabled {
 .paused .ribbon {
   display: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .booting #boot {
-    display: none;
-  }
-}
+
 .project-art {
   aspect-ratio: 4/3;
 }
@@ -1420,5 +1387,124 @@ img.refracted {
   }
   .service-art {
     aspect-ratio: 1.6;
+  }
+}
+
+/* The opening plays while the page paints. Its duration never depends on JS or GPU availability. */
+#boot {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.paused) #boot {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    pointer-events: none;
+    background: var(--ink);
+    color: var(--copper);
+    animation: curtain 0.56s cubic-bezier(0.65, 0, 0.3, 1) forwards;
+  }
+  #boot .mark {
+    position: absolute;
+    width: clamp(110px, 15vw, 260px);
+    animation: assemble 0.38s var(--ease) both;
+  }
+  #boot .mark:first-child {
+    clip-path: inset(0 65% 0 0);
+    --from: -32%;
+  }
+  #boot .mark:nth-child(2) {
+    clip-path: inset(0 33% 0 34%);
+    --from: 25%;
+  }
+  #boot .mark:nth-child(3) {
+    clip-path: inset(0 0 0 66%);
+    --from: -20%;
+  }
+  #boot small {
+    position: absolute;
+    bottom: 6%;
+    right: var(--gap);
+    font-size: 1.3rem;
+    color: var(--paper);
+  }
+  .hero h1 .word span {
+    animation: letters 0.4s var(--ease) backwards;
+    animation-delay: calc(0.13s + var(--i) * 0.023s);
+  }
+  .hero .scene {
+    animation: cast 0.8s var(--ease) backwards;
+  }
+  .heroBase,
+  header,
+  .title h1 {
+    animation: settle 0.48s var(--ease) backwards;
+  }
+  .action,
+  .logo {
+    transition:
+      translate 0.22s var(--ease),
+      background 0.25s,
+      color 0.25s;
+  }
+}
+@keyframes curtain {
+  0%,
+  43% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(-101%);
+    visibility: hidden;
+  }
+}
+@keyframes assemble {
+  from {
+    transform: translateY(var(--from)) scale(0.86);
+  }
+}
+@keyframes letters {
+  from {
+    transform: perspective(560px) translateY(30%) rotateX(-46deg);
+  }
+}
+@keyframes cast {
+  from {
+    transform: translateY(3%) scale(0.88);
+  }
+}
+@keyframes settle {
+  from {
+    transform: translateY(10px);
+    opacity: 0.45;
+  }
+}
+.paused * {
+  animation: none !important;
+}
+
+/* Avoid laying out the long index before it is needed. Release containment before measuring the scroll timelines. */
+html:not(.scroll-ready) #intro ~ .section,
+html:not(.scroll-ready) main:has(.hero) + footer {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 46vw;
+}
+html:not(.scroll-ready) #intro ~ .process {
+  contain-intrinsic-block-size: auto 125rem;
+}
+html:not(.scroll-ready) #intro ~ .work {
+  contain-intrinsic-block-size: auto 120vw;
+}
+@media (max-width: 760px) {
+  html:not(.scroll-ready) #intro ~ .section {
+    contain-intrinsic-block-size: auto 38rem;
+  }
+  html:not(.scroll-ready) #intro ~ .work {
+    contain-intrinsic-block-size: auto 300vw;
+  }
+  html:not(.scroll-ready) #intro ~ .process {
+    contain-intrinsic-block-size: auto 145rem;
   }
 }

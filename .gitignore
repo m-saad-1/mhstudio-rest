@@ -8,3 +8,5 @@ public/*.map
 dist/
 .vercel/
 .env.*
+public/metal-worker.js
+public/scroll.js

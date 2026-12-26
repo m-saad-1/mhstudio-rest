@@ -1,12 +1,14 @@
-﻿import { build } from "esbuild";
+﻿import { build, transform } from "esbuild";
 import fs from "node:fs";
 await build({
-  entryPoints: ["src/app.js"],
+  entryPoints: ["src/app.js", "src/metal-worker.js"],
   bundle: true,
   minify: true,
   format: "esm",
   target: "es2022",
-  outfile: "public/app.js",
+  splitting: true,
+  outdir: "public",
+  chunkNames: "[name]",
 });
 fs.copyFileSync(
   "node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2",
@@ -16,7 +18,13 @@ fs.copyFileSync(
   "node_modules/@fontsource-variable/archivo/LICENSE",
   "public/archivo-license.txt",
 );
-fs.copyFileSync("src/style.css", "public/style.css");
+const style = (
+  await transform(fs.readFileSync("src/style.css", "utf8"), {
+    loader: "css",
+    minify: true,
+  })
+).code;
+fs.writeFileSync("public/style.css", style);
 
 // Vercel serves these files directly. Only /api/inquiries needs a function.
 import { pages, render } from "./src/pages.js";
@@ -31,7 +39,13 @@ fs.cpSync("public", "dist", { recursive: true });
 for (const path of pages.keys()) {
   const file = "dist" + (path === "/" ? "/index" : path) + ".html";
   fs.mkdirSync(dirname(file), { recursive: true });
-  fs.writeFileSync(file, render(path, origin));
+  fs.writeFileSync(
+    file,
+    render(path, origin).replace(
+      '<link rel="stylesheet" href="/style.css">',
+      "<style>" + style + "</style>",
+    ),
+  );
 }
 fs.writeFileSync(
   "dist/robots.txt",
