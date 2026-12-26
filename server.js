@@ -3,9 +3,9 @@ import { createServer } from "node:http";
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { extname } from "node:path";
-import { randomUUID } from "node:crypto";
+
 import { pages, render } from "./src/pages.js";
-import { budgets, services } from "./src/data.js";
+import { submit } from "./src/inquiries.js";
 const port = Number(process.env.PORT || 3000),
   origin = new URL(process.env.SITE_URL || "http://localhost:" + port).origin;
 mkdirSync("data", { recursive: true });
@@ -14,8 +14,6 @@ db.exec(
   "CREATE TABLE IF NOT EXISTS inquiries(id TEXT PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP, brief TEXT NOT NULL)",
 );
 const insert = db.prepare("INSERT INTO inquiries(id,brief) VALUES(?,?)");
-const limits = new Map();
-setInterval(() => limits.clear(), 600000).unref();
 const compressed = new Map();
 const files = new Set(readdirSync("public").map((f) => "/" + f));
 const types = {
@@ -41,62 +39,9 @@ createServer(async (req, res) => {
   try {
     const path = req.url.split("?")[0];
     if (req.method === "POST" && path === "/api/inquiries") {
-      if (
-        req.headers["sec-fetch-site"] === "cross-site" ||
-        !req.headers["content-type"]?.startsWith(
-          "application/x-www-form-urlencoded",
-        )
-      )
-        return send(403, { error: "Please use the contact form." });
-      const ip = req.socket.remoteAddress,
-        count = limits.get(ip) || 0;
-      if (count >= 10)
-        return send(429, {
-          error: "Please wait ten minutes before trying again.",
-        });
-      limits.set(ip, count + 1);
-      let body = "";
-      req.setEncoding("utf8");
-      for await (const chunk of req) {
-        body += chunk;
-        if (body.length > 64000)
-          return send(413, { error: "Please shorten your message." });
-      }
-      const form = new URLSearchParams(body);
-      const brief = Object.fromEntries(
-        [
-          "name",
-          "email",
-          "organization",
-          "budget",
-          "scope",
-          "timeline",
-          "details",
-        ].map((k) => [k, (form.get(k) || "").trim()]),
+      return await submit(req, req.socket.remoteAddress, send, (id, brief) =>
+        insert.run(id, JSON.stringify(brief)),
       );
-      const list = form.getAll("service");
-      if (
-        form.get("website") ||
-        !brief.name ||
-        !brief.timeline ||
-        !budgets.includes(brief.budget) ||
-        brief.scope.length < 10 ||
-        !/^\S+@[^@\s]+\.[^@\s]+$/.test(brief.email) ||
-        !list.length ||
-        list.length > 3 ||
-        !list.every((x) => services.some((s) => s.slug === x)) ||
-        Object.entries(brief).some(
-          ([k, v]) =>
-            v.length > (["scope", "details"].includes(k) ? 4000 : 150),
-        )
-      )
-        return send(422, {
-          error:
-            "Check your email, name, service selection, scope and timeline.",
-        });
-      const id = randomUUID();
-      insert.run(id, JSON.stringify({ ...brief, services: list }));
-      return send(201, { id });
     }
     if (!["GET", "HEAD"].includes(req.method))
       return send(405, { error: "Method unavailable" });

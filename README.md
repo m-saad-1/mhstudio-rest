@@ -20,3 +20,9 @@ Use Node 24 with npm. Run `npm ci` and `npm run dev` to build and serve at http:
 
 
 
+
+## Vercel
+
+The build writes the 18 HTML files and browser assets to dist. vercel.json overrides the previous Next.js preset. SITE_URL is optional, with VERCEL_PROJECT_PRODUCTION_URL as the default canonical host on Vercel.
+
+Connect a **private** Vercel Blob store to the project for Production, then redeploy for its credentials to take effect. The serverless function writes each submitted brief to inquiries/<receipt>.json in that store. Missing storage returns 503 and preserves form input. The SQLite instructions above apply only to the standalone Node server. The in-memory spam counter is per function instance.

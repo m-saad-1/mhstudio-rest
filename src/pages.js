@@ -233,7 +233,7 @@ export const pages = new Map([
         paragraphs([
           [
             "Inquiries",
-            "The form stores your name, email, company if provided, project details and submission time in the studio database. We use these to review your request and communicate with you. Please leave sensitive information out.",
+            "The form stores your name, email, company if provided, project details and submission time in private studio storage. We use these to review your request and communicate with you. Please leave sensitive information out.",
           ],
           [
             "Browser data",
