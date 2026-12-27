@@ -56,8 +56,7 @@ export function metal() {
         return;
       }
     }
-    const w = host.clientWidth,
-      h = host.clientHeight;
+    const h = host.clientHeight;
     const pin = host.parentElement.classList.contains("pin"),
       hero = host.parentElement.classList.contains("hero");
     const progress = pin
@@ -78,7 +77,16 @@ export function metal() {
       host.append(canvas);
       if (ready) host.classList.add("live");
     }
-    worker.postMessage({ w, h, pin, hero, progress, dpr: devicePixelRatio });
+    const diameter = canvas.clientWidth;
+    canvas.style.transform =
+      "scale(" + (1 + progress * (pin ? 0.28 : 0.46)) + ")";
+    worker.postMessage({
+      diameter,
+      pin,
+      hero,
+      progress,
+      dpr: devicePixelRatio,
+    });
   }
   function request() {
     if (!frame && !stopped) frame = requestAnimationFrame(sync);

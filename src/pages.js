@@ -26,6 +26,17 @@ const header = (
   path,
 ) => `<a class="skip" href="#main">Skip to content</a><header>${logo}<nav aria-label="Primary">${links(path)}</nav>${cta}<button class="burger" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button></header>
 <dialog aria-label="Site menu"><div class="menuTop">${logo}<button class="close">Close ×</button></div><div class="menuBody"><nav aria-label="All pages">${links(path, true)}</nav><figure><img src="/studio-sm.webp" loading="lazy" alt=""></figure></div></dialog>`;
+// A single vector contour repeated around the monogram, drawn without a second canvas.
+const opening = `<div id="boot" aria-hidden="true">
+  <div class="press">
+    <svg class="coil" viewBox="-160 -160 320 320" fill="none">
+      <defs><linearGradient id="foil" x2="1" y2="1"><stop stop-color="#9e3611"/><stop offset=".32" stop-color="#ffb574"/><stop offset=".63" stop-color="#c44b18"/><stop offset="1" stop-color="#f99d61"/></linearGradient></defs>
+      <g stroke="url(#foil)" stroke-width=".65">${Array.from({ length: 26 }, (_, i) => `<ellipse rx="${148 - i * 1.24}" ry="${68 + i * 1.55}" transform="rotate(${i * 6.92})"/>`).join("")}</g>
+    </svg>
+    <div class="ingot">${mark.repeat(3)}</div>
+  </div>
+  <div class="boot-caption"><strong>MhStudio<sup>™</sup></strong><span class="track"><i></i></span><small>000</small></div>
+</div>`;
 const scene = '<div class="scene" aria-hidden="true"></div>';
 const word = '<span class="word">MhStudio</span>';
 const hero = `<section class="hero copper"><h1 aria-label="MhStudio"><span class="word" aria-hidden="true">${[..."MhStudio"].map((l, i) => `<span style="--i:${i}">${l}</span>`).join("")}</span><sup>™</sup></h1>${scene}
@@ -286,5 +297,5 @@ export function render(path, origin) {
   const description =
     name +
     " — MhStudio. Independent digital design, web development and motion.";
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>@view-transition{navigation:auto}</style><script defer src="/boot.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} — MhStudio</title><meta name="description" content="${description}"><link rel="canonical" href="${origin + path}"><meta property="og:title" content="${name} — MhStudio"><meta property="og:description" content="${description}"><meta property="og:image" content="${origin}/social.jpg"><meta property="og:url" content="${origin + path}"><meta property="og:type" content="website"><link rel="icon" href="/icon.svg"><link rel="preload" as="font" href="/archivo.woff2" type="font/woff2" crossorigin fetchpriority="high">${path === "/" ? '<link rel="preload" as="image" href="/copper-sm.webp" media="(max-width:760px)" fetchpriority="high"><link rel="preload" as="image" href="/copper.webp" media="(min-width:761px)" fetchpriority="high">' : ""}<link rel="stylesheet" href="/style.css"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "MhStudio", url: origin })}</script><script type="module" src="/app.js"></script></head><body>${path === "/" ? `<div id="boot" aria-hidden="true">${mark.repeat(3)}<small>000</small></div>` : ""}${header(path)}<main id="main">${body}</main>${footer(path)}<canvas id="trail" aria-hidden="true"></canvas><div id="cursor" aria-hidden="true"></div></body></html>`;
+  return `<!doctype html><html lang="en"${path === "/" ? ' class="opening"' : ""}><head><meta charset="utf-8"><style>@view-transition{navigation:auto}</style><script defer src="/boot.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} — MhStudio</title><meta name="description" content="${description}"><link rel="canonical" href="${origin + path}"><meta property="og:title" content="${name} — MhStudio"><meta property="og:description" content="${description}"><meta property="og:image" content="${origin}/social.jpg"><meta property="og:url" content="${origin + path}"><meta property="og:type" content="website"><link rel="icon" href="/icon.svg"><link rel="preload" as="font" href="/archivo.woff2" type="font/woff2" crossorigin fetchpriority="high">${path === "/" ? '<link rel="preload" as="image" href="/copper-sm.webp" media="(max-width:760px)" fetchpriority="high"><link rel="preload" as="image" href="/copper.webp" media="(min-width:761px)" fetchpriority="high">' : ""}<link rel="stylesheet" href="/style.css"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "MhStudio", url: origin })}</script><script type="module" src="/app.js"></script></head><body>${path === "/" ? opening : ""}${header(path)}<main id="main">${body}</main>${footer(path)}<canvas id="trail" aria-hidden="true"></canvas><div id="cursor" aria-hidden="true"></div></body></html>`;
 }

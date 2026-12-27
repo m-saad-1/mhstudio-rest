@@ -20,16 +20,16 @@ function choreograph() {
   const hero = one(".hero");
   if (hero) {
     gsap.to(".hero h1", {
-      yPercent: -44,
+      yPercent: -34,
       scale: 0.87,
-      rotateX: 25,
+      rotateX: 18,
       transformPerspective: 900,
       ease: "none",
       scrollTrigger: {
         trigger: hero,
         start: "top top",
         end: "bottom top",
-        scrub: true,
+        scrub: 0.38,
       },
     });
     gsap.to(".hero", {
