@@ -22,6 +22,7 @@ export function metal() {
     worker.onmessage = () => {
       ready = true;
       if (!stopped) active?.classList.add("live");
+      request();
     };
     const surface = canvas.transferControlToOffscreen();
     worker.postMessage(
@@ -38,6 +39,8 @@ export function metal() {
     if (
       !visible.size ||
       document.hidden ||
+      (ready &&
+        document.documentElement.matches(".opening.running:not(.arriving)")) ||
       document.querySelector("dialog[open]")
     ) {
       worker?.postMessage(null);
@@ -106,11 +109,19 @@ export function metal() {
         : visible.delete(entry.target);
     request();
   });
-  const dialogs = new MutationObserver(request);
+  // Compile and present one frame behind the loader. Resume on reveal or skip.
+  const visibility = new MutationObserver(request);
+  visibility.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
   document
     .querySelectorAll("dialog")
     .forEach((dialog) =>
-      dialogs.observe(dialog, { attributes: true, attributeFilter: ["open"] }),
+      visibility.observe(dialog, {
+        attributes: true,
+        attributeFilter: ["open"],
+      }),
     );
   slots.forEach((s) => observer.observe(s));
   document.addEventListener("visibilitychange", request);
@@ -120,7 +131,7 @@ export function metal() {
   function stop() {
     stopped = true;
     observer.disconnect();
-    dialogs.disconnect();
+    visibility.disconnect();
     cancelAnimationFrame(frame);
     worker?.terminate();
     canvas.remove();

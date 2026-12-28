@@ -11,7 +11,7 @@
     "dev": "npm run build && node server.js",
     "lint": "eslint src api *.js tests",
     "check": "tsc -p jsconfig.json",
-    "test": "node tests/check.js"
+    "test": "node tests/monogram.js && node tests/check.js"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.0",

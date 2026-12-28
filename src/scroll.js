@@ -95,7 +95,46 @@ function choreograph() {
           ),
       );
   }
+  // Keep hover perspective and refraction independent of the outer-edge reveal.
+  all(".selected .study").forEach((card, i) => {
+    const side = i % 2 ? 1 : -1;
+    const plate = one(".plate", card);
+    const enter = gsap.timeline({
+      scrollTrigger: {
+        trigger: card,
+        start: "top 98%",
+        toggleActions: "play none none reset",
+      },
+      defaults: { ease: "power3.out" },
+    });
+    enter
+      .fromTo(
+        plate,
+        {
+          clipPath: side < 0 ? "inset(0% 100% 0% 0%)" : "inset(0% 0% 0% 100%)",
+          xPercent: side * 8,
+        },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          xPercent: 0,
+          duration: 1.18,
+          ease: "power2.inOut",
+        },
+        0,
+      )
+      .from(
+        one("img", plate),
+        { scale: 1.13, xPercent: side * -5, duration: 1.58 },
+        0.12,
+      )
+      .from(
+        one(".caption", card),
+        { xPercent: side * 5, opacity: 0, duration: 0.77 },
+        0.58,
+      );
+  });
   for (const el of all(".study .plate,.philosophy .plate")) {
+    if (el.closest(".selected")) continue;
     gsap.from(el, {
       clipPath: "inset(8% 0 28% 0)",
       scrollTrigger: {
@@ -139,12 +178,13 @@ function choreograph() {
       }),
     );
   }
-  gsap.from(".end .word", {
-    yPercent: 80,
-    skewX: -8,
+  gsap.from(".glass-logo", {
+    yPercent: 28,
+    scale: 0.94,
+    ease: "power2.out",
     scrollTrigger: {
       trigger: "footer",
-      start: "bottom 140%",
+      start: "bottom 135%",
       end: "bottom bottom",
       scrub: true,
     },

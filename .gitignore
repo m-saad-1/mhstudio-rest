@@ -10,3 +10,6 @@ dist/
 .env.*
 public/metal-worker.js
 public/scroll.js
+
+public/intro.js
+public/chunk.js

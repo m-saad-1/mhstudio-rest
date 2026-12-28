@@ -47,7 +47,7 @@ function applyMotion() {
     );
     function onImage(e) {
       if (!e.target.closest("img")) return;
-      stopImage = refraction();
+      stopImage = refraction(e);
       document.removeEventListener("pointerover", onImage);
     }
     document.addEventListener("pointerover", onImage, { signal });
@@ -190,6 +190,7 @@ function play(el, frames, duration, delay = 0) {
 }
 openMenu.onclick = () => {
   menu.showModal();
+  openMenu.setAttribute("aria-expanded", "true");
   play(
     menu,
     [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0)" }],
@@ -207,7 +208,11 @@ openMenu.onclick = () => {
     ),
   );
 };
-one(".close").onclick = () => {
+menu.addEventListener("close", () =>
+  openMenu.setAttribute("aria-expanded", "false"),
+);
+const closeMenu = () => {
+  if (!menu.open) return;
   const exit = play(
     menu,
     [{ clipPath: "inset(0)" }, { clipPath: "inset(0 0 100% 0)" }],
@@ -216,6 +221,13 @@ one(".close").onclick = () => {
   if (exit) exit.onfinish = () => menu.close();
   else menu.close();
 };
+one(".close").onclick = closeMenu;
+menu.addEventListener("cancel", (e) => {
+  if (!paused) {
+    e.preventDefault();
+    closeMenu();
+  }
+});
 for (const a of all("[data-photo]")) {
   a.onpointerenter = a.onfocus = () => {
     const img = one("dialog img");

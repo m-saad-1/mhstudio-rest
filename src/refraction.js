@@ -1,5 +1,5 @@
 ﻿// One neutral displacement map, applied directly to the hovered source image.
-export function refraction() {
+export function refraction(firstEvent) {
   const map = document.createElement("canvas");
   const side = 192;
   map.width = map.height = side;
@@ -71,20 +71,25 @@ export function refraction() {
   function leave() {
     target = 0;
   }
+  let clientX, clientY;
   function move(e) {
-    const img = e.target.closest("img");
-    if (
-      !img ||
-      img.closest(".viewer") ||
-      !img.complete ||
-      e.pointerType === "touch"
-    ) {
+    if (e.pointerType === "touch") return;
+    clientX = e.clientX;
+    clientY = e.clientY;
+    locate(e.target.closest("img"));
+  }
+  function restore() {
+    if (clientX != null)
+      locate(document.elementFromPoint(clientX, clientY)?.closest("img"));
+  }
+  function locate(img) {
+    if (!img || img.closest(".viewer") || !img.complete) {
       leave();
       return;
     }
     const rect = img.getBoundingClientRect();
-    x = ((e.clientX - rect.left) * img.offsetWidth) / rect.width;
-    y = ((e.clientY - rect.top) * img.offsetHeight) / rect.height;
+    x = ((clientX - rect.left) * img.offsetWidth) / rect.width;
+    y = ((clientY - rect.top) * img.offsetHeight) / rect.height;
     if (active !== img) {
       clear();
       active = img;
@@ -97,15 +102,21 @@ export function refraction() {
     target = 1;
     if (!frame) frame = requestAnimationFrame(step);
   }
+  // The edge reveal can bring a photo under a stationary pointer.
+  move(firstEvent);
+  document.addEventListener("pointerover", move);
   document.addEventListener("pointermove", move);
   document.addEventListener("pointerleave", leave);
   document.addEventListener("scroll", leave, true);
+  document.addEventListener("scrollend", restore, true);
   return () => {
     cancelAnimationFrame(frame);
     clear();
     svg.remove();
+    document.removeEventListener("pointerover", move);
     document.removeEventListener("pointermove", move);
     document.removeEventListener("pointerleave", leave);
     document.removeEventListener("scroll", leave, true);
+    document.removeEventListener("scrollend", restore, true);
   };
 }

@@ -1,7 +1,7 @@
 ﻿import { build, transform } from "esbuild";
 import fs from "node:fs";
 await build({
-  entryPoints: ["src/app.js", "src/metal-worker.js"],
+  entryPoints: ["src/app.js", "src/intro.js", "src/metal-worker.js"],
   bundle: true,
   minify: true,
   format: "esm",

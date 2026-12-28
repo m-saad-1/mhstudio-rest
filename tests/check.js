@@ -177,6 +177,12 @@ try {
   await p.emulateMedia({ reducedMotion: "no-preference" });
   await p.setViewportSize({ width: 1440, height: 900 });
   await p.goto("/");
+  assert.deepEqual(
+    await p
+      .locator(".selected .study")
+      .evaluateAll((links) => links.map((a) => a.pathname)),
+    ["/work/jango", "/work/seven-guys", "/work/bunze", "/work/feeka"],
+  );
   await p.waitForSelector(".hero canvas");
   await p.waitForTimeout(2500);
   await p.screenshot({ path: ".audit/live.jpg" });
@@ -193,6 +199,14 @@ try {
     await p.screenshot({ path: ".audit/hero-" + width + ".jpg", quality: 85 });
   }
   await p.click(".burger");
+  assert.equal(
+    await p.locator(".burger").getAttribute("aria-expanded"),
+    "true",
+  );
+  assert.equal(
+    await p.evaluate(() => document.activeElement.matches(".close")),
+    true,
+  );
   await p.waitForTimeout(720);
   await p.screenshot({ path: ".audit/menu.jpg" });
   await p.click(".close");

@@ -1,4 +1,5 @@
-﻿import { projects, services, stages, faq, budgets } from "./data.js";
+import { geometry, monogramPath, monogramBox } from "./monogram.js";
+import { projects, services, stages, faq, budgets } from "./data.js";
 const nav = [
   ["/", "Home"],
   ["/work", "Work"],
@@ -9,8 +10,7 @@ const nav = [
 ];
 const arrow =
   '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg>';
-const mark =
-  '<svg class="mark" viewBox="0 0 88 40" fill="currentColor" aria-hidden="true"><path d="M0 39 12 1h13l2 17L39 1h14L41 39H30l6-19-15 19h-2l-3-19-6 19ZM45 39 57 1h11l-4 13h9l4-13h11L76 39H65l5-15h-9l-5 15Z"/></svg>';
+const mark = `<svg class="mark" viewBox="${monogramBox}" fill="currentColor" aria-hidden="true"><path d="${monogramPath}"/></svg>`;
 const link = (to, label) =>
   `<a class="action" href="${to}">${label}${arrow}</a>`;
 const cta = link("/contact", "Start a project");
@@ -24,21 +24,17 @@ const links = (path, menu = false) =>
     .join("");
 const header = (
   path,
-) => `<a class="skip" href="#main">Skip to content</a><header>${logo}<nav aria-label="Primary">${links(path)}</nav>${cta}<button class="burger" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button></header>
-<dialog aria-label="Site menu"><div class="menuTop">${logo}<button class="close">Close ×</button></div><div class="menuBody"><nav aria-label="All pages">${links(path, true)}</nav><figure><img src="/studio-sm.webp" loading="lazy" alt=""></figure></div></dialog>`;
-// A single vector contour repeated around the monogram, drawn without a second canvas.
+) => `<a class="skip" href="#main">Skip to content</a><header>${logo}<nav aria-label="Primary">${links(path)}</nav>${cta}<button class="burger" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button></header>
+<dialog id="site-menu" aria-label="Site menu"><div class="menuTop">${logo}<button class="close" aria-label="Close menu" autofocus>Close<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4L20 20M20 4L4 20"/></svg></span></button></div><div class="menuBody"><nav aria-label="All pages">${links(path, true)}</nav><figure><img src="/studio-sm.webp" loading="lazy" alt=""></figure></div></dialog>`;
+const firstFrame = geometry(0);
 const opening = `<div id="boot" aria-hidden="true">
-  <div class="press">
-    <svg class="coil" viewBox="-160 -160 320 320" fill="none">
-      <defs><linearGradient id="foil" x2="1" y2="1"><stop stop-color="#9e3611"/><stop offset=".32" stop-color="#ffb574"/><stop offset=".63" stop-color="#c44b18"/><stop offset="1" stop-color="#f99d61"/></linearGradient></defs>
-      <g stroke="url(#foil)" stroke-width=".65">${Array.from({ length: 26 }, (_, i) => `<ellipse rx="${148 - i * 1.24}" ry="${68 + i * 1.55}" transform="rotate(${i * 6.92})"/>`).join("")}</g>
-    </svg>
-    <div class="ingot">${mark.repeat(3)}</div>
-  </div>
-  <div class="boot-caption"><strong>MhStudio<sup>™</sup></strong><span class="track"><i></i></span><small>000</small></div>
+  <svg viewBox="303 281 648 582" fill="currentColor" focusable="false">
+    <defs><filter id="mh-speed" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0"/></filter></defs>
+    <g><path d="${firstFrame.shape}"/><path d="${firstFrame.bridges}"/></g>
+  </svg>
 </div>`;
 const scene = '<div class="scene" aria-hidden="true"></div>';
-const word = '<span class="word">MhStudio</span>';
+const glassLogo = '<span class="glass-logo" aria-hidden="true"></span>';
 const hero = `<section class="hero copper"><h1 aria-label="MhStudio"><span class="word" aria-hidden="true">${[..."MhStudio"].map((l, i) => `<span style="--i:${i}">${l}</span>`).join("")}</span><sup>™</sup></h1>${scene}
 <div class="heroBase"><div class="statement"><p>Independent digital studio<br>for design & development.</p>${cta}</div>
 <a class="scroll" aria-label="Scroll to explore" href="#intro"><span>↓</span> Scroll to explore</a>
@@ -51,9 +47,14 @@ const image = (n, alt = "", lazy = true) =>
   `<div class="plate ${n === "studio" ? "" : "project-art"}" data-cursor="Explore">${photo(n, alt, lazy)}</div>`;
 const study = (p) =>
   `<a class="study" href="/work/${p.slug}" data-scope="${p.category}" data-cursor="View"><div style="view-transition-name:art-${p.slug}">${image(p.slug, p.alt)}</div><div class="caption"><h3>${p.name} ${arrow}</h3><span>${p.industry}</span></div></a>`;
+const selected = ["jango", "seven-guys", "bunze", "feeka"].map((slug) =>
+  projects.find((project) => project.slug === slug),
+);
 const work = (full = false) =>
-  `<section class="section dark work">${full ? `<div class="filters" role="group" aria-label="Filter projects">${["All work", "Cafés & bakeries", "Burgers & pizza"].map((x, i) => `<button aria-pressed="${!i}">${x}</button>`).join("")}</div>` : `<div class="row"><h2>Selected work</h2>${link("/work", "All work")}</div>`}<div class="studies">${projects
-    .slice(0, full ? projects.length : 3)
+  `<section class="section dark work">${full ? `<div class="filters" role="group" aria-label="Filter projects">${["All work", "Cafés & bakeries", "Burgers & pizza"].map((x, i) => `<button aria-pressed="${!i}">${x}</button>`).join("")}</div>` : `<div class="row"><h2>Selected work</h2>${link("/work", "All work")}</div>`}<div class="studies${full ? "" : " selected"}">${(full
+    ? projects
+    : selected
+  )
     .map(study)
     .join("")}</div></section>`;
 const index = `<section class="section serviceIndex">${label("Expertise")}<h2>Services</h2><div class="columns"><figure>${services.map((s) => photo(s.image, s.alt)).join("")}</figure><div>${services.map((s, i) => `<a href="/services/${s.slug}"><small>0${i + 1}</small><div><h3>${s.title}</h3><p>${s.lead}</p></div>${arrow}</a>`).join("")}</div></div>${link("/services", "Explore services")}</section>`;
@@ -88,7 +89,7 @@ const ribbon =
 const proof = `<section class="section split">${label("Food & hospitality")}<div><h2>From first look to first order.</h2><p>At Feeka, the first choice is whether to order or visit. At Seven Guys, it’s what to put in your burger. See how the menu shapes each site.</p>${link("/work", "Explore all projects")}</div></section>`;
 const questions = `<section class="section split faq"><h2>FAQ</h2><div>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>`;
 const footer = (path) =>
-  `<footer class="dark">${path === "/contact" ? "" : `<div class="outro copper">${scene}<a href="/contact">Let’s talk ${arrow}</a>${cta}</div>`}<div class="foot"><nav aria-label="Footer">${links(path)}</nav><div><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button id="motion">Pause motion</button></div></div><a class="end" href="/" aria-label="MhStudio home">${word}</a></footer>`;
+  `<footer class="dark">${path === "/contact" ? "" : `<div class="outro copper">${scene}<a href="/contact">Let’s talk ${arrow}</a>${cta}</div>`}<div class="foot"><nav aria-label="Footer">${links(path)}</nav><div><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button id="motion">Pause motion</button></div></div><a class="end" href="/" aria-label="MhStudio home">${glassLogo}</a></footer>`;
 const title = (name, desc, tag = "MhStudio", action = "") =>
   `<section class="title copper">${label(tag)}<h1>${name}</h1><p>${desc}</p>${action}</section>`;
 const paragraphs = (rows) =>
@@ -248,7 +249,7 @@ export const pages = new Map([
           ],
           [
             "Browser data",
-            "Your browser remembers your motion preference and whether you have seen the opening animation. The site uses no advertising cookies. Short-lived request counts help limit spam.",
+            "Your browser remembers your motion preference. The site uses no advertising cookies. Short-lived request counts help limit spam.",
           ],
           [
             "Your choices",
@@ -297,5 +298,5 @@ export function render(path, origin) {
   const description =
     name +
     " — MhStudio. Independent digital design, web development and motion.";
-  return `<!doctype html><html lang="en"${path === "/" ? ' class="opening"' : ""}><head><meta charset="utf-8"><style>@view-transition{navigation:auto}</style><script defer src="/boot.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} — MhStudio</title><meta name="description" content="${description}"><link rel="canonical" href="${origin + path}"><meta property="og:title" content="${name} — MhStudio"><meta property="og:description" content="${description}"><meta property="og:image" content="${origin}/social.jpg"><meta property="og:url" content="${origin + path}"><meta property="og:type" content="website"><link rel="icon" href="/icon.svg"><link rel="preload" as="font" href="/archivo.woff2" type="font/woff2" crossorigin fetchpriority="high">${path === "/" ? '<link rel="preload" as="image" href="/copper-sm.webp" media="(max-width:760px)" fetchpriority="high"><link rel="preload" as="image" href="/copper.webp" media="(min-width:761px)" fetchpriority="high">' : ""}<link rel="stylesheet" href="/style.css"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "MhStudio", url: origin })}</script><script type="module" src="/app.js"></script></head><body>${path === "/" ? opening : ""}${header(path)}<main id="main">${body}</main>${footer(path)}<canvas id="trail" aria-hidden="true"></canvas><div id="cursor" aria-hidden="true"></div></body></html>`;
+  return `<!doctype html><html lang="en"${path === "/" ? ' class="opening"' : ""}><head><meta charset="utf-8"><style>@view-transition{navigation:auto}</style><script defer src="/boot.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} — MhStudio</title><meta name="description" content="${description}"><link rel="canonical" href="${origin + path}"><meta property="og:title" content="${name} — MhStudio"><meta property="og:description" content="${description}"><meta property="og:image" content="${origin}/social.jpg"><meta property="og:url" content="${origin + path}"><meta property="og:type" content="website"><link rel="icon" href="/icon.svg?v=mh"><link rel="preload" as="font" href="/archivo.woff2" type="font/woff2" crossorigin fetchpriority="high">${path === "/" ? '<link rel="preload" as="image" href="/copper-sm.webp" media="(max-width:760px)" fetchpriority="high"><link rel="preload" as="image" href="/copper.webp" media="(min-width:761px)" fetchpriority="high">' : ""}<link rel="stylesheet" href="/style.css"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "MhStudio", url: origin })}</script><script type="module" src="/app.js"></script></head><body>${opening}${header(path)}<main id="main">${body}</main>${footer(path)}<canvas id="trail" aria-hidden="true"></canvas><div id="cursor" aria-hidden="true"></div></body></html>`;
 }
